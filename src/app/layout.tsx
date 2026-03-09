@@ -3,6 +3,8 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { CartProvider } from '@/components/CartProvider';
 import { Toaster } from '@/components/ui/toaster';
+import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
+import { AppSidebar } from '@/components/AppSidebar';
 
 export const metadata: Metadata = {
   title: 'SKIN & LiPS | Huiles Précieuses Infusées à l\'Or',
@@ -24,7 +26,12 @@ export default function RootLayout({
       <body className="font-body antialiased bg-background text-foreground overflow-x-hidden">
         <CartProvider>
           <div className="film-grain" />
-          {children}
+          <SidebarProvider>
+            <AppSidebar />
+            <SidebarInset className="flex flex-col min-h-screen">
+              {children}
+            </SidebarInset>
+          </SidebarProvider>
           <Toaster />
         </CartProvider>
       </body>

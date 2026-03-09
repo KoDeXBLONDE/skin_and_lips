@@ -1,3 +1,177 @@
+
+"use client";
+
+import React, { useState, useEffect } from 'react';
+import { Header } from '@/components/Header';
+import { Footer } from '@/components/Footer';
+import { ThreeHero } from '@/components/ThreeHero';
+import { ProductCard } from '@/components/ProductCard';
+import { products } from './lib/products';
+import { Button } from '@/components/ui/button';
+import { Sparkles, ChevronRight } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { useCart } from '@/components/CartProvider';
+
 export default function Home() {
-  return <></>;
+  const [showSticky, setShowSticky] = useState(false);
+  const { addToCart } = useCart();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+      setShowSticky(scrollPercent > 60);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const featuredProducts = products.slice(0, 3);
+  const heroProduct = products[0];
+
+  return (
+    <main className="min-h-screen">
+      <Header />
+      
+      {/* Hero Section */}
+      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-skin-care-routine-of-a-woman-applying-oil-41223-large.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-black/60 z-0" />
+        <ThreeHero />
+        
+        <div className="relative z-20 text-center container mx-auto px-6">
+          <div className="overflow-hidden mb-4">
+            <h2 className="text-5xl md:text-9xl font-headline tracking-tighter aura-heading animate-fade-in">
+              SKIN <span className="aura-serif gold-gradient italic font-serif">& LIPS</span>
+            </h2>
+          </div>
+          <p className="text-sm md:text-lg text-foreground/70 max-w-lg mx-auto mb-10 aura-serif font-light animate-fade-in [animation-delay:200ms]">
+            L'excellence d'un soin infusé à l'or pur pour une peau et des lèvres sublimées.
+          </p>
+          <Link href="/shop" className="animate-fade-in [animation-delay:400ms]">
+            <Button className="bg-primary text-primary-foreground hover:bg-primary/80 px-10 py-6 font-headline tracking-widest text-xs gold-glow">
+              DÉCOUVRIR LA COLLECTION
+            </Button>
+          </Link>
+        </div>
+
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center">
+          <div className="w-[1px] h-20 bg-gradient-to-b from-primary/80 to-transparent" />
+          <span className="text-[10px] aura-heading text-primary mt-4 tracking-widest">SCROLL</span>
+        </div>
+      </section>
+
+      {/* Collection Grid */}
+      <section className="py-32 bg-background relative overflow-hidden">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col md:flex-row items-end justify-between mb-20">
+            <div>
+              <span className="text-xs aura-heading text-primary mb-4 block">LA COLLECTION</span>
+              <h2 className="text-4xl md:text-6xl font-headline gold-gradient uppercase">LES ESSENTIELS</h2>
+            </div>
+            <Link href="/shop" className="group flex items-center text-xs aura-heading mt-6 md:mt-0 hover:text-primary transition-colors">
+              TOUT VOIR <ChevronRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-20">
+            {featuredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Campaign Section */}
+      <section className="relative h-[80vh] overflow-hidden group">
+        <Image
+          src="https://images.unsplash.com/photo-1596462502278-27bfad450216?auto=format&fit=crop&q=80&w=1600"
+          alt="Campaign"
+          fill
+          className="object-cover transition-transform duration-[3s] group-hover:scale-110"
+        />
+        <div className="absolute inset-0 bg-black/30" />
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="text-center p-12 glass-card max-w-2xl mx-4">
+            <Sparkles className="w-8 h-8 text-primary mx-auto mb-6" />
+            <h2 className="text-3xl md:text-5xl font-headline mb-6 uppercase tracking-tighter">L'Éclat Éternel</h2>
+            <p className="text-sm aura-serif italic mb-8">
+              "Comme un baiser de soleil sur la peau, Aura transforme votre rituel quotidien en un instant de pure magie."
+            </p>
+            <Link href="/about">
+              <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary/10 font-headline text-xs px-8">NOTRE PHILOSOPHIE</Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Feature Section */}
+      <section className="py-32 bg-[#050505]">
+        <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+          <div className="relative aspect-square max-w-md mx-auto">
+            <div className="absolute inset-0 border border-primary/20 -translate-x-6 translate-y-6" />
+            <Image
+              src="https://images.unsplash.com/photo-1590439471364-192aa70c0b53?auto=format&fit=crop&q=80&w=800"
+              alt="Detail"
+              fill
+              className="object-cover"
+            />
+          </div>
+          <div className="space-y-8">
+            <span className="text-xs aura-heading text-primary">INGRÉDIENTS</span>
+            <h2 className="text-4xl md:text-6xl font-headline uppercase leading-tight">OR PUR & <br/><span className="gold-gradient">SOIE VÉGÉTALE</span></h2>
+            <p className="text-foreground/60 leading-relaxed max-w-lg">
+              Nos formules sont élaborées dans nos laboratoires suisses, alliant la puissance régénératrice de l'or 24 carats aux bienfaits des huiles botaniques les plus rares. Chaque flacon est une promesse d'excellence.
+            </p>
+            <div className="grid grid-cols-2 gap-8 pt-6">
+              <div>
+                <h4 className="font-headline text-xs mb-2">PURETÉ</h4>
+                <p className="text-[10px] text-foreground/40 uppercase tracking-widest">Ingrédients 100% naturels</p>
+              </div>
+              <div>
+                <h4 className="font-headline text-xs mb-2">ÉCLAT</h4>
+                <p className="text-[10px] text-foreground/40 uppercase tracking-widest">Or 24 carats certifié</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sticky Bottom Bar */}
+      <div className={`fixed bottom-0 left-0 w-full z-[100] transition-all duration-700 transform ${showSticky ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'}`}>
+        <div className="container mx-auto px-4 pb-4">
+          <div className="bg-black/80 backdrop-blur-2xl border border-white/10 p-4 flex items-center justify-between rounded-sm glass-card gold-glow">
+            <div className="flex items-center space-x-4">
+              <div className="relative w-12 h-12 rounded-sm overflow-hidden hidden sm:block">
+                <Image src={heroProduct.image} alt={heroProduct.name} fill className="object-cover" />
+              </div>
+              <div>
+                <h4 className="text-[10px] aura-heading text-primary">PRODUIT VEDETTE</h4>
+                <p className="text-xs font-headline uppercase">{heroProduct.name}</p>
+              </div>
+            </div>
+            <div className="flex items-center space-x-4">
+              <span className="text-xs font-headline mr-4 hidden md:block">{heroProduct.price.toLocaleString()} FCFA</span>
+              <Button 
+                onClick={() => addToCart(heroProduct)}
+                className="bg-primary text-primary-foreground text-[10px] aura-heading px-6 h-10 hover:bg-primary/80"
+              >
+                ACHAT RAPIDE
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <Footer />
+    </main>
+  );
 }

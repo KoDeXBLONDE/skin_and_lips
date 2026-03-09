@@ -1,0 +1,145 @@
+
+"use client";
+
+import React, { useState, use } from 'react';
+import { Header } from '@/components/Header';
+import { Footer } from '@/components/Footer';
+import { products } from '@/app/lib/products';
+import { useCart } from '@/components/CartProvider';
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ChevronLeft, Plus, Minus, ShoppingBag, ArrowRight } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ProductCard } from '@/components/ProductCard';
+
+export default function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params);
+  const product = products.find(p => p.id === id);
+  const { addToCart, updateQuantity, cart } = useCart();
+  const [quantity, setQuantity] = useState(1);
+
+  if (!product) return notFound();
+
+  const cartItem = cart.find(item => item.id === product.id);
+  const relatedProducts = products.filter(p => p.id !== product.id).slice(0, 3);
+
+  const handleAddToCart = () => {
+    addToCart(product);
+    // If we wanted to set exact quantity, we'd need a specific action, but for now we follow Proposal: "Add to cart" adds 1.
+  };
+
+  return (
+    <main className="min-h-screen">
+      <Header />
+      
+      <div className="container mx-auto px-6 pt-32 pb-20">
+        <Link href="/shop" className="inline-flex items-center text-[10px] aura-heading text-foreground/40 hover:text-primary transition-colors mb-12">
+          <ChevronLeft className="w-4 h-4 mr-2" /> RETOUR À LA BOUTIQUE
+        </Link>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
+          {/* Gallery */}
+          <div className="space-y-6">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm group">
+              <Image
+                src={product.image}
+                alt={product.name}
+                fill
+                className="object-cover"
+                priority
+              />
+            </div>
+            <div className="grid grid-cols-4 gap-4">
+              {[product.image, product.image, product.image, product.image].map((img, i) => (
+                <div key={i} className="relative aspect-square overflow-hidden rounded-sm cursor-pointer border border-white/5 hover:border-primary transition-all">
+                  <Image src={img} alt={`${product.name} detail ${i}`} fill className="object-cover opacity-60 hover:opacity-100 transition-opacity" />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Info */}
+          <div className="flex flex-col">
+            <span className="text-xs aura-heading text-primary mb-4">{product.category === 'Lips' ? 'POUR LES LÈVRES' : product.category === 'Body' ? 'POUR LE CORPS' : 'PACK EXCLUSIF'}</span>
+            <h1 className="text-4xl md:text-6xl font-headline uppercase mb-4 leading-tight">{product.name}</h1>
+            <p className="text-2xl font-headline gold-gradient mb-8">{product.price.toLocaleString()} FCFA</p>
+            
+            <p className="text-foreground/60 leading-relaxed mb-10 pb-10 border-b border-white/5">
+              {product.fullDesc}
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6 mb-12">
+              <div className="flex items-center border border-white/10 h-14 px-4 rounded-sm">
+                <button 
+                  onClick={() => setQuantity(q => Math.max(1, q - 1))}
+                  className="p-2 hover:text-primary transition-colors"
+                >
+                  <Minus className="w-4 h-4" />
+                </button>
+                <span className="w-12 text-center font-headline">{quantity}</span>
+                <button 
+                  onClick={() => setQuantity(q => q + 1)}
+                  className="p-2 hover:text-primary transition-colors"
+                >
+                  <Plus className="w-4 h-4" />
+                </button>
+              </div>
+              <Button 
+                onClick={handleAddToCart}
+                className="w-full sm:w-auto h-14 px-12 bg-primary text-primary-foreground font-headline text-xs gold-glow hover:bg-primary/80"
+              >
+                <ShoppingBag className="w-4 h-4 mr-3" /> AJOUTER AU PANIER
+              </Button>
+            </div>
+
+            <Tabs defaultValue="desc" className="w-full">
+              <TabsList className="bg-transparent border-b border-white/10 w-full justify-start rounded-none h-auto p-0 mb-8">
+                <TabsTrigger value="desc" className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none border-b-2 border-transparent px-0 mr-8 pb-4 text-[10px] aura-heading">DESCRIPTION</TabsTrigger>
+                <TabsTrigger value="ing" className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none border-b-2 border-transparent px-0 mr-8 pb-4 text-[10px] aura-heading">INGRÉDIENTS</TabsTrigger>
+                <TabsTrigger value="usage" className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none border-b-2 border-transparent px-0 pb-4 text-[10px] aura-heading">UTILISATION</TabsTrigger>
+              </TabsList>
+              <div className="min-h-[200px] animate-fade-in">
+                <TabsContent value="desc">
+                  <ul className="space-y-4">
+                    {product.benefits.map((b, i) => (
+                      <li key={i} className="flex items-start text-sm text-foreground/70">
+                        <ArrowRight className="w-4 h-4 mr-3 text-primary shrink-0 mt-0.5" />
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                </TabsContent>
+                <TabsContent value="ing">
+                  <p className="text-sm text-foreground/60 leading-relaxed italic aura-serif">
+                    {product.ingredients}
+                  </p>
+                </TabsContent>
+                <TabsContent value="usage">
+                  <p className="text-sm text-foreground/60 leading-relaxed">
+                    {product.usage}
+                  </p>
+                </TabsContent>
+              </div>
+            </Tabs>
+          </div>
+        </div>
+      </div>
+
+      {/* Suggested */}
+      <section className="py-32 bg-[#050505] border-t border-white/5">
+        <div className="container mx-auto px-6">
+          <h2 className="text-3xl font-headline uppercase mb-16 text-center">Complétez votre rituel</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            {relatedProducts.map(p => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </main>
+  );
+}

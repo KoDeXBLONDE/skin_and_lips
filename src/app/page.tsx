@@ -102,7 +102,7 @@ export default function Home() {
       {/* 2. Section Campagne (Pleine largeur avec Zoom et Dégradé) */}
       <section className="relative w-full aspect-[3/2] md:aspect-[21/9] overflow-hidden group">
         <Image
-          src="https://images.unsplash.com/photo-1596462502278-27bfad450216?auto=format&fit=crop&q=80&w=1600"
+          src={lipstickImage?.imageUrl || "/à-lèvres.png"}
           alt="Campagne SKIN & LiPS"
           fill
           className="object-cover transition-transform duration-[1000ms] group-hover:scale-105"
@@ -112,7 +112,18 @@ export default function Home() {
         
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center p-12 glass-card max-w-2xl mx-4">
-            <Sparkles className="w-8 h-8 text-primary mx-auto mb-6" />
+            {lipstickImage ? (
+              <div className="relative w-24 h-24 mx-auto mb-6">
+                <Image 
+                  src={lipstickImage.imageUrl} 
+                  alt="Product Visual" 
+                  fill 
+                  className="object-contain"
+                />
+              </div>
+            ) : (
+              <Sparkles className="w-8 h-8 text-primary mx-auto mb-6" />
+            )}
             <h2 className="text-3xl md:text-5xl font-headline mb-6 uppercase tracking-tighter">L'Éclat Éternel</h2>
             <p className="text-sm skin-lips-serif italic mb-8">
               "Comme un baiser de soleil sur la peau, SKIN & LiPS transforme votre rituel quotidien en un instant de pure magie."

@@ -6,6 +6,18 @@
       "description": "Rouge à lèvres signature SKIN & LiPS infusé à l'or",
       "imageUrl": "/à-lèvres.png",
       "imageHint": "lipstick gold"
+    },
+    {
+      "id": "body-oil-main",
+      "description": "Huile de corps scintillante à l'or 24K",
+      "imageUrl": "https://picsum.photos/seed/bodyoil/800/1000",
+      "imageHint": "body oil gold luxury"
+    },
+    {
+      "id": "pack-luxury-main",
+      "description": "Coffret prestige SKIN & LiPS",
+      "imageUrl": "https://picsum.photos/seed/luxurybox/800/1000",
+      "imageHint": "cosmetics gift box gold"
     }
   ]
 }

@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect, use } from 'react';
@@ -7,18 +8,21 @@ import { products } from '@/app/lib/products';
 import { useCart } from '@/components/CartProvider';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ChevronLeft, Plus, Minus, ShoppingBag, ArrowRight } from 'lucide-react';
+import { ChevronLeft, Plus, Minus, ShoppingBag, ArrowRight, Sparkles, Loader2 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ProductCard } from '@/components/ProductCard';
+import { generateProductVisual } from '@/ai/flows/generate-visual-flow';
 
 export default function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const product = products.find(p => p.id === id);
-  const { addToCart, cart } = useCart();
+  const { addToCart } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [isMounted, setIsMounted] = useState(false);
+  const [generatedImage, setGeneratedImage] = useState<string | null>(null);
+  const [isGenerating, setIsGenerating] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
@@ -30,6 +34,21 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
 
   const handleAddToCart = () => {
     addToCart(product);
+  };
+
+  const handleGenerateVisual = async () => {
+    setIsGenerating(true);
+    try {
+      const imageUrl = await generateProductVisual({
+        productName: product.name,
+        category: product.category === 'Lips' ? 'Soin des Lèvres' : product.category === 'Body' ? 'Soin du Corps' : 'Coffret Prestige'
+      });
+      setGeneratedImage(imageUrl);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setIsGenerating(false);
+    }
   };
 
   return (
@@ -44,15 +63,35 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
           {/* Galerie */}
           <div className="space-y-6">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm group">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm group bg-white/5">
               <Image
-                src={product.image}
+                src={generatedImage || product.image}
                 alt={product.name}
                 fill
-                className="object-cover"
+                className="object-cover transition-all duration-700"
                 priority
               />
+              {isGenerating && (
+                <div className="absolute inset-0 bg-black/60 backdrop-blur-sm flex flex-col items-center justify-center z-10">
+                  <Loader2 className="w-10 h-10 text-primary animate-spin mb-4" />
+                  <p className="text-[10px] skin-lips-heading text-primary animate-pulse">CRÉATION DU VISUEL D'EXCEPTION...</p>
+                </div>
+              )}
             </div>
+            
+            <div className="flex justify-center">
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={handleGenerateVisual}
+                disabled={isGenerating}
+                className="border-primary/30 text-primary hover:bg-primary/10 text-[9px] skin-lips-heading h-10 px-6 gold-glow"
+              >
+                <Sparkles className="w-3 h-3 mr-2" /> 
+                {generatedImage ? "RE-GÉNÉRER LE VISUEL IA" : "GÉNÉRER UN VISUEL D'EXCEPTION"}
+              </Button>
+            </div>
+
             <div className="grid grid-cols-4 gap-4">
               {[0, 1, 2, 3].map((i) => (
                 <div key={i} className="relative aspect-square overflow-hidden rounded-sm cursor-pointer border border-white/5 hover:border-primary transition-all">
@@ -64,7 +103,9 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
 
           {/* Informations */}
           <div className="flex flex-col">
-            <span className="text-xs skin-lips-heading text-primary mb-4">{product.category === 'Lips' ? 'POUR LES LÈVRES' : product.category === 'Body' ? 'POUR LE CORPS' : 'PACK EXCLUSIF'}</span>
+            <span className="text-xs skin-lips-heading text-primary mb-4">
+              {product.category === 'Lips' ? 'POUR LES LÈVRES' : product.category === 'Body' ? 'POUR LE CORPS' : 'PACK EXCLUSIF'}
+            </span>
             <h1 className="text-4xl md:text-6xl font-headline uppercase mb-4 leading-tight">{product.name}</h1>
             <p className="text-2xl font-headline gold-gradient mb-8">
               {isMounted ? product.price.toLocaleString() : product.price} FCFA

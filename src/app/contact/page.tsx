@@ -42,7 +42,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h4 className="text-[10px] aura-heading text-primary">EMAIL</h4>
-                  <p className="text-sm font-headline">conciergerie@auracosmetics.com</p>
+                  <p className="text-sm font-headline">conciergerie@skinandlips.com</p>
                 </div>
               </div>
 

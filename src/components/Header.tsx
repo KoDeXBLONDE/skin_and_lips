@@ -50,7 +50,7 @@ export function Header() {
 
   const navLinks = [
     { name: 'Boutique', href: '/shop' },
-    { name: 'L\'Art d\'Aura', href: '/about' },
+    { name: 'L\'Art de SKIN & LiPS', href: '/about' },
     { name: 'Contact', href: '/contact' },
   ];
 
@@ -87,7 +87,7 @@ export function Header() {
 
           {/* Logo */}
           <Link href="/" className="absolute left-1/2 -translate-x-1/2">
-            <h1 className="text-3xl font-headline tracking-tighter gold-gradient">AURA</h1>
+            <h1 className="text-2xl md:text-3xl font-headline tracking-tighter gold-gradient whitespace-nowrap">SKIN & LiPS</h1>
           </Link>
 
           {/* Right Actions */}

@@ -24,7 +24,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
 
   useEffect(() => {
-    const savedCart = localStorage.getItem('aura_cart');
+    const savedCart = localStorage.getItem('skin_and_lips_cart');
     if (savedCart) {
       try {
         setCart(JSON.parse(savedCart));
@@ -35,7 +35,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem('aura_cart', JSON.stringify(cart));
+    localStorage.setItem('skin_and_lips_cart', JSON.stringify(cart));
   }, [cart]);
 
   const addToCart = useCallback((product: Product) => {

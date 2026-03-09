@@ -21,7 +21,7 @@ export default function SuccessPage() {
         
         <h1 className="text-4xl md:text-6xl font-headline uppercase text-center mb-6">Merci pour votre confiance</h1>
         <p className="text-lg text-foreground/60 aura-serif italic text-center max-w-xl mb-12">
-          "Votre commande est en cours de préparation. Une conseillère Aura vous contactera très prochainement pour finaliser les détails de votre rituel."
+          "Votre commande est en cours de préparation. Une conseillère SKIN & LiPS vous contactera très prochainement pour finaliser les détails de votre rituel."
         </p>
         
         <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6">

@@ -21,7 +21,7 @@ export default function CheckoutPage() {
   const handleWhatsAppOrder = () => {
     const phone = "2250102030405"; // Example phone number
     const itemsList = cart.map(item => `- ${item.name} (x${item.quantity}) : ${item.price * item.quantity} FCFA`).join('\n');
-    const message = `Bonjour Aura,\n\nJe souhaite passer une commande :\n\n${itemsList}\n\nTotal : ${cartTotal} FCFA\nVille/Commune : ${formData.city}\nNom : ${formData.name}\n\nMerci !`;
+    const message = `Bonjour SKIN & LiPS,\n\nJe souhaite passer une commande :\n\n${itemsList}\n\nTotal : ${cartTotal} FCFA\nVille/Commune : ${formData.city}\nNom : ${formData.name}\n\nMerci !`;
     
     const encodedMessage = encodeURIComponent(message);
     window.open(`https://wa.me/${phone}?text=${encodedMessage}`, '_blank');

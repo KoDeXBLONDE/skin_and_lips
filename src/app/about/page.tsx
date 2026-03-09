@@ -13,7 +13,7 @@ export default function AboutPage() {
       
       <div className="container mx-auto px-6 pt-32 pb-32">
         <header className="mb-24 text-center">
-          <h1 className="text-5xl md:text-8xl font-headline gold-gradient uppercase mb-6 leading-none">L'Art d'Aura</h1>
+          <h1 className="text-5xl md:text-8xl font-headline gold-gradient uppercase mb-6 leading-none">L'Art de SKIN & LiPS</h1>
           <p className="aura-serif italic text-foreground/60 max-w-2xl mx-auto text-lg">
             "Redéfinir le luxe par la pureté de l'or et l'excellence botanique."
           </p>
@@ -23,7 +23,7 @@ export default function AboutPage() {
           <div className="relative aspect-square">
             <Image 
               src="https://images.unsplash.com/photo-1570554846114-c81f6297316a?auto=format&fit=crop&q=80&w=800" 
-              alt="Laboratoire Aura" 
+              alt="Laboratoire SKIN & LiPS" 
               fill 
               className="object-cover rounded-sm"
             />
@@ -32,7 +32,7 @@ export default function AboutPage() {
             <h2 className="text-3xl font-headline uppercase tracking-tight">NOTRE PHILOSOPHIE</h2>
             <div className="space-y-6 text-foreground/60 leading-relaxed">
               <p>
-                Née de la volonté de fusionner l'alchimie ancienne et la cosmétologie moderne, Aura est bien plus qu'une marque de beauté. C'est une invitation à un voyage sensoriel où chaque application est un rituel sacré.
+                Née de la volonté de fusionner l'alchimie ancienne et la cosmétologie moderne, SKIN & LiPS est bien plus qu'une marque de beauté. C'est une invitation à un voyage sensoriel où chaque application est un rituel sacré.
               </p>
               <p>
                 Nous croyons que la peau mérite les ingrédients les plus nobles de la Terre. C'est pourquoi nous avons fait de l'or 24 carats le cœur battant de nos créations. Plus qu'un symbole de richesse, l'or possède des vertus antioxydantes et illuminatrices exceptionnelles.

@@ -31,7 +31,7 @@ export default function AccountPage() {
           <aside className="lg:w-64 space-y-2">
             <div className="mb-10 text-center lg:text-left">
               <h1 className="text-2xl font-headline gold-gradient mb-2 uppercase">Mon Compte</h1>
-              <p className="text-[10px] aura-heading text-foreground/40">MEMBRE PRIVILÈGE AURA</p>
+              <p className="text-[10px] aura-heading text-foreground/40">MEMBRE PRIVILÈGE SKIN & LiPS</p>
             </div>
             
             {tabs.map((tab) => (
@@ -82,8 +82,8 @@ export default function AccountPage() {
                 <h2 className="text-2xl font-headline uppercase mb-10">Historique</h2>
                 <div className="space-y-6">
                   {[
-                    { id: '#AURA-8492', date: '12 Janvier 2024', total: '24,000 FCFA', status: 'Livrée' },
-                    { id: '#AURA-7210', date: '05 Décembre 2023', total: '8,000 FCFA', status: 'Livrée' },
+                    { id: '#SL-8492', date: '12 Janvier 2024', total: '24,000 FCFA', status: 'Livrée' },
+                    { id: '#SL-7210', date: '05 Décembre 2023', total: '8,000 FCFA', status: 'Livrée' },
                   ].map((order) => (
                     <div key={order.id} className="flex flex-col sm:flex-row items-center justify-between p-6 border border-white/5 rounded-sm hover:border-primary/20 transition-colors">
                       <div className="flex items-center mb-4 sm:mb-0">

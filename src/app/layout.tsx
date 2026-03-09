@@ -5,8 +5,8 @@ import { CartProvider } from '@/components/CartProvider';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Aura | Huiles Précieuses Infusées à l\'Or',
-  description: 'Découvrez Aura, l\'excellence des soins pour les lèvres et le corps à l\'or pur.',
+  title: 'SKIN & LiPS | Huiles Précieuses Infusées à l\'Or',
+  description: 'Découvrez SKIN & LiPS, l\'excellence des soins pour les lèvres et le corps à l\'or pur.',
 };
 
 export default function RootLayout({

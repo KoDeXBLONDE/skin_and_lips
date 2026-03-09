@@ -42,9 +42,9 @@ export const products: Product[] = [
   },
   {
     id: '3',
-    name: 'Pack Essentiel Aura',
+    name: 'Pack Essentiel SKIN & LiPS',
     desc: 'Le duo parfait pour commencer votre rituel.',
-    fullDesc: 'Ce coffret contient notre Gloss Transparent iconique et une version voyage de l\'Huile de Corps. Le cadeau idéal pour découvrir l\'univers Aura.',
+    fullDesc: 'Ce coffret contient notre Gloss Transparent iconique et une version voyage de l\'Huile de Corps. Le cadeau idéal pour découvrir l\'univers SKIN & LiPS.',
     price: 10000,
     color: 'bg-[#1a1a1a]',
     category: 'Packs',
@@ -57,7 +57,7 @@ export const products: Product[] = [
     id: '4',
     name: 'Pack Élégance Nocturne',
     desc: 'Rituel complet de soin et de brillance.',
-    fullDesc: 'Une sélection premium incluant le Gloss Or, l\'Huile de Corps grand format et une bougie parfumée exclusive Aura.',
+    fullDesc: 'Une sélection premium incluant le Gloss Or, l\'Huile de Corps grand format et une bougie parfumée exclusive SKIN & LiPS.',
     price: 20000,
     color: 'bg-[#2a2a2a]',
     category: 'Packs',
@@ -68,15 +68,15 @@ export const products: Product[] = [
   },
   {
     id: '5',
-    name: 'Pack Signature Aura',
+    name: 'Pack Signature SKIN & LiPS',
     desc: 'L\'intégralité de la collection dans un écrin.',
-    fullDesc: 'Le nec plus ultra du luxe cosmétique. Tous les produits Aura présentés dans un coffret en velours noir et détails dorés.',
+    fullDesc: 'Le nec plus ultra du luxe cosmétique. Tous les produits SKIN & LiPS présentés dans un coffret en velours noir et détails dorés.',
     price: 35000,
     color: 'bg-[#000000]',
     category: 'Packs',
     image: 'https://images.unsplash.com/photo-1596462502278-27bfad450216?auto=format&fit=crop&q=80&w=800',
     benefits: ['Collection complète', 'Coffret collector numéroté', 'Accès prioritaire aux nouveautés'],
     ingredients: 'Toutes nos formules exclusives réunies.',
-    usage: 'Découvrez l\'art du soin Aura dans sa forme la plus pure.'
+    usage: 'Découvrez l\'art du soin SKIN & LiPS dans sa forme la plus pure.'
   }
 ];

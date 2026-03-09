@@ -10,7 +10,7 @@ export default function TermsPage() {
         <h1 className="text-4xl font-headline mb-12 uppercase">Conditions Générales</h1>
         <div className="space-y-8 text-foreground/70 leading-relaxed">
           <p>
-            L'utilisation du site Aura Cosmetics implique l'acceptation pleine et entière des présentes conditions générales de vente.
+            L'utilisation du site SKIN & LiPS Cosmetics implique l'acceptation pleine et entière des présentes conditions générales de vente.
           </p>
           <h2 className="text-xl font-headline text-primary uppercase">Prix et Paiement</h2>
           <p>

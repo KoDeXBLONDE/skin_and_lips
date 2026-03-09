@@ -50,7 +50,7 @@ export default function Home() {
         <div className="relative z-20 text-center container mx-auto px-6">
           <div className="overflow-hidden mb-4">
             <h2 className="text-5xl md:text-9xl font-headline tracking-tighter aura-heading animate-fade-in">
-              SKIN <span className="aura-serif gold-gradient italic font-serif">& LIPS</span>
+              SKIN <span className="aura-serif gold-gradient italic font-serif">& LiPS</span>
             </h2>
           </div>
           <p className="text-sm md:text-lg text-foreground/70 max-w-lg mx-auto mb-10 aura-serif font-light animate-fade-in [animation-delay:200ms]">
@@ -104,7 +104,7 @@ export default function Home() {
             <Sparkles className="w-8 h-8 text-primary mx-auto mb-6" />
             <h2 className="text-3xl md:text-5xl font-headline mb-6 uppercase tracking-tighter">L'Éclat Éternel</h2>
             <p className="text-sm aura-serif italic mb-8">
-              "Comme un baiser de soleil sur la peau, Aura transforme votre rituel quotidien en un instant de pure magie."
+              "Comme un baiser de soleil sur la peau, SKIN & LiPS transforme votre rituel quotidien en un instant de pure magie."
             </p>
             <Link href="/about">
               <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary/10 font-headline text-xs px-8">NOTRE PHILOSOPHIE</Button>

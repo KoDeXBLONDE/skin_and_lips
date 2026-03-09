@@ -10,7 +10,7 @@ export default function PrivacyPage() {
         <h1 className="text-4xl font-headline mb-12 uppercase">Confidentialité</h1>
         <div className="space-y-8 text-foreground/70 leading-relaxed">
           <p>
-            Chez Aura, nous accordons une importance primordiale à la protection de vos données personnelles. Cette politique de confidentialité détaille la manière dont nous collectons et utilisons vos informations.
+            Chez SKIN & LiPS, nous accordons une importance primordiale à la protection de vos données personnelles. Cette politique de confidentialité détaille la manière dont nous collectons et utilisons vos informations.
           </p>
           <h2 className="text-xl font-headline text-primary uppercase">Collecte des données</h2>
           <p>

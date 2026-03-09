@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState, use } from 'react';
+import React, { useState, useEffect, use } from 'react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { products } from '@/app/lib/products';
@@ -19,6 +19,11 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
   const product = products.find(p => p.id === id);
   const { addToCart, updateQuantity, cart } = useCart();
   const [quantity, setQuantity] = useState(1);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   if (!product) return notFound();
 
@@ -27,7 +32,6 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
 
   const handleAddToCart = () => {
     addToCart(product);
-    // If we wanted to set exact quantity, we'd need a specific action, but for now we follow Proposal: "Add to cart" adds 1.
   };
 
   return (
@@ -64,7 +68,9 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
           <div className="flex flex-col">
             <span className="text-xs aura-heading text-primary mb-4">{product.category === 'Lips' ? 'POUR LES LÈVRES' : product.category === 'Body' ? 'POUR LE CORPS' : 'PACK EXCLUSIF'}</span>
             <h1 className="text-4xl md:text-6xl font-headline uppercase mb-4 leading-tight">{product.name}</h1>
-            <p className="text-2xl font-headline gold-gradient mb-8">{product.price.toLocaleString()} FCFA</p>
+            <p className="text-2xl font-headline gold-gradient mb-8">
+              {isMounted ? product.price.toLocaleString() : product.price} FCFA
+            </p>
             
             <p className="text-foreground/60 leading-relaxed mb-10 pb-10 border-b border-white/5">
               {product.fullDesc}

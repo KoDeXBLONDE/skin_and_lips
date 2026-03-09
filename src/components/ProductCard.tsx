@@ -1,7 +1,7 @@
 
 "use client";
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Product } from '@/app/lib/products';
@@ -11,6 +11,11 @@ import { ShoppingCart } from 'lucide-react';
 
 export function ProductCard({ product }: { product: Product }) {
   const { addToCart } = useCart();
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   return (
     <div className="group relative animate-fade-in opacity-0">
@@ -42,7 +47,9 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="mt-6 text-center">
         <h3 className="text-xs aura-heading text-foreground mb-2 group-hover:text-primary transition-colors">{product.name}</h3>
         <p className="aura-serif text-sm text-foreground/60 mb-3">{product.desc}</p>
-        <span className="font-headline text-sm tracking-widest text-primary">{product.price.toLocaleString()} FCFA</span>
+        <span className="font-headline text-sm tracking-widest text-primary">
+          {isMounted ? product.price.toLocaleString() : product.price} FCFA
+        </span>
       </div>
     </div>
   );

@@ -15,9 +15,11 @@ import { useCart } from '@/components/CartProvider';
 
 export default function Home() {
   const [showSticky, setShowSticky] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
   const { addToCart } = useCart();
 
   useEffect(() => {
+    setIsMounted(true);
     const handleScroll = () => {
       const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
       setShowSticky(scrollPercent > 60);
@@ -159,7 +161,9 @@ export default function Home() {
               </div>
             </div>
             <div className="flex items-center space-x-4">
-              <span className="text-xs font-headline mr-4 hidden md:block">{heroProduct.price.toLocaleString()} FCFA</span>
+              <span className="text-xs font-headline mr-4 hidden md:block">
+                {isMounted ? heroProduct.price.toLocaleString() : heroProduct.price} FCFA
+              </span>
               <Button 
                 onClick={() => addToCart(heroProduct)}
                 className="bg-primary text-primary-foreground text-[10px] aura-heading px-6 h-10 hover:bg-primary/80"

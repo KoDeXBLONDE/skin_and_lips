@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -11,6 +12,7 @@ import { Sparkles, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCart } from '@/components/CartProvider';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
   const [showSticky, setShowSticky] = useState(false);
@@ -29,6 +31,7 @@ export default function Home() {
 
   const featuredProducts = products.slice(0, 3);
   const heroProduct = products[0];
+  const lipstickImage = PlaceHolderImages.find(img => img.id === 'lipstick-main');
 
   return (
     <main className="min-h-screen">
@@ -66,7 +69,7 @@ export default function Home() {
 
         <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center">
           <div className="w-[1px] h-20 bg-gradient-to-b from-primary/80 to-transparent" />
-          <span className="text-[10px] skin-lips-heading text-primary mt-4 tracking-widest">SCROLL</span>
+          <span className="text-[10px] skin-lips-heading text-primary mt-4 tracking-widest">DÉCOUVRIR</span>
         </div>
       </section>
 
@@ -114,23 +117,26 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Feature Section */}
+      {/* Feature Section avec la nouvelle image */}
       <section className="py-32 bg-[#050505]">
         <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
           <div className="relative aspect-square max-w-md mx-auto">
             <div className="absolute inset-0 border border-primary/20 -translate-x-6 translate-y-6" />
-            <Image
-              src="https://images.unsplash.com/photo-1590439471364-192aa70c0b53?auto=format&fit=crop&q=80&w=800"
-              alt="Détail"
-              fill
-              className="object-cover"
-            />
+            {lipstickImage && (
+              <Image
+                src={lipstickImage.imageUrl}
+                alt={lipstickImage.description}
+                fill
+                className="object-cover"
+                data-ai-hint={lipstickImage.imageHint}
+              />
+            )}
           </div>
           <div className="space-y-8">
-            <span className="text-xs skin-lips-heading text-primary">INGRÉDIENTS</span>
-            <h2 className="text-4xl md:text-6xl font-headline uppercase leading-tight">OR PUR & <br/><span className="gold-gradient">SOIE VÉGÉTALE</span></h2>
+            <span className="text-xs skin-lips-heading text-primary">L'INNOVATION</span>
+            <h2 className="text-4xl md:text-6xl font-headline uppercase leading-tight">L'ART DU <br/><span className="gold-gradient">MAQUILLAGE-SOIN</span></h2>
             <p className="text-foreground/60 leading-relaxed max-w-lg">
-              Nos formules sont élaborées avec soin, alliant la puissance régénératrice de l'or 24 carats aux bienfaits des huiles botaniques les plus rares. Chaque flacon est une promesse d'excellence.
+              Nos produits, comme notre nouveau rouge à lèvres signature, sont élaborés avec une précision d'orfèvre. Nous marions la puissance régénératrice de l'or 24 carats aux pigments les plus purs pour un résultat qui sublime autant qu'il soigne.
             </p>
             <div className="grid grid-cols-2 gap-8 pt-6">
               <div>

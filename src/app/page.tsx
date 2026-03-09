@@ -37,21 +37,25 @@ export default function Home() {
     <main className="min-h-screen">
       <Header />
       
-      {/* Section Hero */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover"
-        >
-          <source src="https://assets.mixkit.co/videos/preview/mixkit-skin-care-routine-of-a-woman-applying-oil-41223-large.mp4" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 bg-black/60 z-0" />
+      {/* 1. Section Hero avec Vidéo immersive */}
+      <section className="relative h-screen w-full overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-full h-full object-cover opacity-60"
+          >
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-skin-care-routine-of-a-woman-applying-oil-41223-large.mp4" type="video/mp4" />
+          </video>
+          {/* Overlay dégradé immersif */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-[#040404]" />
+        </div>
+        
         <ThreeHero />
         
-        <div className="relative z-20 text-center container mx-auto px-6">
+        <div className="relative z-20 text-center container mx-auto px-6 pt-20">
           <div className="overflow-hidden mb-4">
             <h2 className="text-5xl md:text-9xl font-headline tracking-tighter skin-lips-heading animate-fade-in">
               SKIN <span className="skin-lips-serif gold-gradient italic font-serif">& LiPS</span>
@@ -74,7 +78,7 @@ export default function Home() {
       </section>
 
       {/* Grille de Collection */}
-      <section className="py-32 bg-background relative overflow-hidden">
+      <section className="py-32 bg-[#040404] relative overflow-hidden">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row items-end justify-between mb-20">
             <div>
@@ -94,15 +98,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Section Campagne */}
-      <section className="relative h-[80vh] overflow-hidden group">
+      {/* 2. Section Campagne (Pleine largeur avec Zoom et Dégradé) */}
+      <section className="relative w-full aspect-[3/2] md:aspect-[21/9] overflow-hidden group">
         <Image
           src="https://images.unsplash.com/photo-1596462502278-27bfad450216?auto=format&fit=crop&q=80&w=1600"
           alt="Campagne SKIN & LiPS"
           fill
-          className="object-cover transition-transform duration-[3s] group-hover:scale-110"
+          className="object-cover transition-transform duration-[1000ms] group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-black/30" />
+        {/* Dégradé fluide pour la transition */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+        
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center p-12 glass-card max-w-2xl mx-4">
             <Sparkles className="w-8 h-8 text-primary mx-auto mb-6" />
@@ -117,7 +123,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Section Innovation avec l'image locale */}
+      {/* Section Innovation */}
       <section className="py-32 bg-[#050505]">
         <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
           <div className="relative aspect-square max-w-md mx-auto w-full">

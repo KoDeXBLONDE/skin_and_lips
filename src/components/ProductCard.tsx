@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -7,6 +8,7 @@ import { Product } from '@/app/lib/products';
 import { useCart } from './CartProvider';
 import { Button } from './ui/button';
 import { ShoppingCart } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 export function ProductCard({ product }: { product: Product }) {
   const { addToCart } = useCart();
@@ -18,17 +20,23 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <div className="group relative animate-fade-in opacity-0">
-      <Link href={`/product/${product.id}`} className="block overflow-hidden rounded-sm aspect-[4/5] relative">
+      {/* 3. Conteneur Image avec fond coloré et mode de fusion */}
+      <Link href={`/product/${product.id}`} className={cn(
+        "block overflow-hidden rounded-sm aspect-[3/4] relative group-hover:shadow-[0_0_40px_rgba(230,179,37,0.15)] transition-all duration-700",
+        product.color // Utilisation de la couleur du produit en fond
+      )}>
         <Image
           src={product.image}
           alt={product.name}
           fill
-          className="object-cover transition-transform duration-700 group-hover:scale-110"
+          className="object-cover opacity-80 mix-blend-lighten transition-transform duration-1000 group-hover:scale-110"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
-        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-500" />
         
-        {/* Bouton d'ajout rapide */}
+        {/* Overlay noir progressif au survol */}
+        <div className="absolute inset-0 bg-black opacity-0 group-hover:opacity-20 transition-opacity duration-700" />
+        
+        {/* Bouton d'ajout rapide (visible au survol) */}
         <div className="absolute bottom-0 left-0 w-full p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out z-20">
           <Button
             onClick={(e) => {

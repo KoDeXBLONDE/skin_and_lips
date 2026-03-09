@@ -14,6 +14,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ProductCard } from '@/components/ProductCard';
 import { generateProductVisual } from '@/ai/flows/generate-visual-flow';
+import { cn } from '@/lib/utils';
 
 export default function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -61,14 +62,20 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
-          {/* Galerie */}
+          {/* Galerie avec design Dark Luxury */}
           <div className="space-y-6">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm group bg-white/5">
+            <div className={cn(
+              "relative aspect-[3/4] w-full overflow-hidden rounded-sm group",
+              product.color
+            )}>
               <Image
                 src={generatedImage || product.image}
                 alt={product.name}
                 fill
-                className="object-cover transition-all duration-700"
+                className={cn(
+                  "object-cover transition-all duration-700",
+                  !generatedImage && "opacity-80 mix-blend-lighten"
+                )}
                 priority
               />
               {isGenerating && (
@@ -94,8 +101,8 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
 
             <div className="grid grid-cols-4 gap-4">
               {[0, 1, 2, 3].map((i) => (
-                <div key={i} className="relative aspect-square overflow-hidden rounded-sm cursor-pointer border border-white/5 hover:border-primary transition-all">
-                  <Image src={product.image} alt={`${product.name} detail ${i}`} fill className="object-cover opacity-60 hover:opacity-100 transition-opacity" />
+                <div key={i} className={cn("relative aspect-square overflow-hidden rounded-sm cursor-pointer border border-white/5 hover:border-primary transition-all", product.color)}>
+                  <Image src={product.image} alt={`${product.name} detail ${i}`} fill className="object-cover opacity-60 mix-blend-lighten hover:opacity-100 transition-opacity" />
                 </div>
               ))}
             </div>

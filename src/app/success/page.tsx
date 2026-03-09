@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -20,7 +19,7 @@ export default function SuccessPage() {
         </div>
         
         <h1 className="text-4xl md:text-6xl font-headline uppercase text-center mb-6">Merci pour votre confiance</h1>
-        <p className="text-lg text-foreground/60 aura-serif italic text-center max-w-xl mb-12">
+        <p className="text-lg text-foreground/60 skin-lips-serif italic text-center max-w-xl mb-12">
           "Votre commande est en cours de préparation. Une conseillère SKIN & LiPS vous contactera très prochainement pour finaliser les détails de votre rituel."
         </p>
         

@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -29,7 +28,7 @@ export function ProductCard({ product }: { product: Product }) {
         />
         <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-500" />
         
-        {/* Quick Add Button - Floating */}
+        {/* Bouton d'ajout rapide */}
         <div className="absolute bottom-0 left-0 w-full p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out z-20">
           <Button
             onClick={(e) => {
@@ -45,8 +44,8 @@ export function ProductCard({ product }: { product: Product }) {
       </Link>
 
       <div className="mt-6 text-center">
-        <h3 className="text-xs aura-heading text-foreground mb-2 group-hover:text-primary transition-colors">{product.name}</h3>
-        <p className="aura-serif text-sm text-foreground/60 mb-3">{product.desc}</p>
+        <h3 className="text-xs skin-lips-heading text-foreground mb-2 group-hover:text-primary transition-colors">{product.name}</h3>
+        <p className="skin-lips-serif text-sm text-foreground/60 mb-3">{product.desc}</p>
         <span className="font-headline text-sm tracking-widest text-primary">
           {isMounted ? product.price.toLocaleString() : product.price} FCFA
         </span>

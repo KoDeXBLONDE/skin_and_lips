@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, use } from 'react';
@@ -17,7 +16,7 @@ import { ProductCard } from '@/components/ProductCard';
 export default function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const product = products.find(p => p.id === id);
-  const { addToCart, updateQuantity, cart } = useCart();
+  const { addToCart, cart } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [isMounted, setIsMounted] = useState(false);
 
@@ -27,7 +26,6 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
 
   if (!product) return notFound();
 
-  const cartItem = cart.find(item => item.id === product.id);
   const relatedProducts = products.filter(p => p.id !== product.id).slice(0, 3);
 
   const handleAddToCart = () => {
@@ -39,12 +37,12 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
       <Header />
       
       <div className="container mx-auto px-6 pt-32 pb-20">
-        <Link href="/shop" className="inline-flex items-center text-[10px] aura-heading text-foreground/40 hover:text-primary transition-colors mb-12">
+        <Link href="/shop" className="inline-flex items-center text-[10px] skin-lips-heading text-foreground/40 hover:text-primary transition-colors mb-12">
           <ChevronLeft className="w-4 h-4 mr-2" /> RETOUR À LA BOUTIQUE
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
-          {/* Gallery */}
+          {/* Galerie */}
           <div className="space-y-6">
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm group">
               <Image
@@ -56,17 +54,17 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
               />
             </div>
             <div className="grid grid-cols-4 gap-4">
-              {[product.image, product.image, product.image, product.image].map((img, i) => (
+              {[0, 1, 2, 3].map((i) => (
                 <div key={i} className="relative aspect-square overflow-hidden rounded-sm cursor-pointer border border-white/5 hover:border-primary transition-all">
-                  <Image src={img} alt={`${product.name} detail ${i}`} fill className="object-cover opacity-60 hover:opacity-100 transition-opacity" />
+                  <Image src={product.image} alt={`${product.name} detail ${i}`} fill className="object-cover opacity-60 hover:opacity-100 transition-opacity" />
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Info */}
+          {/* Informations */}
           <div className="flex flex-col">
-            <span className="text-xs aura-heading text-primary mb-4">{product.category === 'Lips' ? 'POUR LES LÈVRES' : product.category === 'Body' ? 'POUR LE CORPS' : 'PACK EXCLUSIF'}</span>
+            <span className="text-xs skin-lips-heading text-primary mb-4">{product.category === 'Lips' ? 'POUR LES LÈVRES' : product.category === 'Body' ? 'POUR LE CORPS' : 'PACK EXCLUSIF'}</span>
             <h1 className="text-4xl md:text-6xl font-headline uppercase mb-4 leading-tight">{product.name}</h1>
             <p className="text-2xl font-headline gold-gradient mb-8">
               {isMounted ? product.price.toLocaleString() : product.price} FCFA
@@ -102,9 +100,9 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
 
             <Tabs defaultValue="desc" className="w-full">
               <TabsList className="bg-transparent border-b border-white/10 w-full justify-start rounded-none h-auto p-0 mb-8">
-                <TabsTrigger value="desc" className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none border-b-2 border-transparent px-0 mr-8 pb-4 text-[10px] aura-heading">DESCRIPTION</TabsTrigger>
-                <TabsTrigger value="ing" className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none border-b-2 border-transparent px-0 mr-8 pb-4 text-[10px] aura-heading">INGRÉDIENTS</TabsTrigger>
-                <TabsTrigger value="usage" className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none border-b-2 border-transparent px-0 pb-4 text-[10px] aura-heading">UTILISATION</TabsTrigger>
+                <TabsTrigger value="desc" className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none border-b-2 border-transparent px-0 mr-8 pb-4 text-[10px] skin-lips-heading">DESCRIPTION</TabsTrigger>
+                <TabsTrigger value="ing" className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none border-b-2 border-transparent px-0 mr-8 pb-4 text-[10px] skin-lips-heading">INGRÉDIENTS</TabsTrigger>
+                <TabsTrigger value="usage" className="data-[state=active]:bg-transparent data-[state=active]:text-primary data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none border-b-2 border-transparent px-0 pb-4 text-[10px] skin-lips-heading">UTILISATION</TabsTrigger>
               </TabsList>
               <div className="min-h-[200px] animate-fade-in">
                 <TabsContent value="desc">
@@ -118,7 +116,7 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
                   </ul>
                 </TabsContent>
                 <TabsContent value="ing">
-                  <p className="text-sm text-foreground/60 leading-relaxed italic aura-serif">
+                  <p className="text-sm text-foreground/60 leading-relaxed italic skin-lips-serif">
                     {product.ingredients}
                   </p>
                 </TabsContent>
@@ -133,7 +131,7 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
         </div>
       </div>
 
-      {/* Suggested */}
+      {/* Suggestion */}
       <section className="py-32 bg-[#050505] border-t border-white/5">
         <div className="container mx-auto px-6">
           <h2 className="text-3xl font-headline uppercase mb-16 text-center">Complétez votre rituel</h2>

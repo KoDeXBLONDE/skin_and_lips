@@ -111,7 +111,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
         
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center p-12 glass-card max-w-2xl mx-4">
+          <div className="text-center p-12 max-w-2xl mx-4">
             {lipstickImage ? (
               <div className="relative w-24 h-24 mx-auto mb-6">
                 <Image 

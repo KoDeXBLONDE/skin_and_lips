@@ -37,7 +37,7 @@ export default function Home() {
     <main className="min-h-screen">
       <Header />
       
-      {/* 1. Section Hero avec Vidéo immersive */}
+      {/* 1. Section Hero avec Vidéo locale immersive */}
       <section className="relative h-screen w-full overflow-hidden">
         <div className="absolute inset-0 z-0">
           <video
@@ -47,10 +47,11 @@ export default function Home() {
             playsInline
             className="w-full h-full object-cover opacity-60"
           >
-            <source src="https://assets.mixkit.co/videos/preview/mixkit-skin-care-routine-of-a-woman-applying-oil-41223-large.mp4" type="video/mp4" />
+            {/* Utilisation de la vidéo locale dans le dossier public */}
+            <source src="/video.mp4" type="video/mp4" />
           </video>
-          {/* Overlay dégradé immersif */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-[#040404]" />
+          {/* Overlay dégradé immersif selon les directives exactes */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-[#0a0a0a]" />
         </div>
         
         <ThreeHero />
@@ -78,7 +79,7 @@ export default function Home() {
       </section>
 
       {/* Grille de Collection */}
-      <section className="py-32 bg-[#040404] relative overflow-hidden">
+      <section className="py-32 bg-[#0a0a0a] relative overflow-hidden">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row items-end justify-between mb-20">
             <div>
@@ -124,7 +125,7 @@ export default function Home() {
       </section>
 
       {/* Section Innovation */}
-      <section className="py-32 bg-[#050505]">
+      <section className="py-32 bg-[#0a0a0a]">
         <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
           <div className="relative aspect-square max-w-md mx-auto w-full">
             <div className="absolute inset-0 border border-primary/20 -translate-x-6 translate-y-6" />

@@ -8,7 +8,7 @@ import { ThreeHero } from '@/components/ThreeHero';
 import { ProductCard } from '@/components/ProductCard';
 import { products } from './lib/products';
 import { Button } from '@/components/ui/button';
-import { Sparkles, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCart } from '@/components/CartProvider';
@@ -47,7 +47,6 @@ export default function Home() {
             playsInline
             className="w-full h-full object-cover opacity-60"
           >
-            {/* Utilisation de la vidéo locale dans le dossier public */}
             <source src="/video.mp4" type="video/mp4" />
           </video>
           {/* Overlay dégradé immersif selon les directives exactes */}
@@ -112,18 +111,6 @@ export default function Home() {
         
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center p-12 max-w-2xl mx-4">
-            {lipstickImage ? (
-              <div className="relative w-24 h-24 mx-auto mb-6">
-                <Image 
-                  src={lipstickImage.imageUrl} 
-                  alt="Product Visual" 
-                  fill 
-                  className="object-contain"
-                />
-              </div>
-            ) : (
-              <Sparkles className="w-8 h-8 text-primary mx-auto mb-6" />
-            )}
             <h2 className="text-3xl md:text-5xl font-headline mb-6 uppercase tracking-tighter">L'Éclat Éternel</h2>
             <p className="text-sm skin-lips-serif italic mb-8">
               "Comme un baiser de soleil sur la peau, SKIN & LiPS transforme votre rituel quotidien en un instant de pure magie."

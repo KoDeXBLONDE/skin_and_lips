@@ -37,7 +37,7 @@ export default function Home() {
     <main className="min-h-screen">
       <Header />
       
-      {/* Hero Section */}
+      {/* Section Hero */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <video
           autoPlay
@@ -69,11 +69,11 @@ export default function Home() {
 
         <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center">
           <div className="w-[1px] h-20 bg-gradient-to-b from-primary/80 to-transparent" />
-          <span className="text-[10px] skin-lips-heading text-primary mt-4 tracking-widest">DÉCOUVRIR</span>
+          <span className="text-[10px] skin-lips-heading text-primary mt-4 tracking-widest uppercase">Découvrir</span>
         </div>
       </section>
 
-      {/* Collection Grid */}
+      {/* Grille de Collection */}
       <section className="py-32 bg-background relative overflow-hidden">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row items-end justify-between mb-20">
@@ -94,11 +94,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Campaign Section */}
+      {/* Section Campagne */}
       <section className="relative h-[80vh] overflow-hidden group">
         <Image
           src="https://images.unsplash.com/photo-1596462502278-27bfad450216?auto=format&fit=crop&q=80&w=1600"
-          alt="Campagne"
+          alt="Campagne SKIN & LiPS"
           fill
           className="object-cover transition-transform duration-[3s] group-hover:scale-110"
         />
@@ -117,26 +117,31 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Feature Section avec la nouvelle image */}
+      {/* Section Innovation avec l'image du rouge à lèvres */}
       <section className="py-32 bg-[#050505]">
         <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-          <div className="relative aspect-square max-w-md mx-auto">
+          <div className="relative aspect-square max-w-md mx-auto w-full">
             <div className="absolute inset-0 border border-primary/20 -translate-x-6 translate-y-6" />
-            {lipstickImage && (
+            {lipstickImage ? (
               <Image
                 src={lipstickImage.imageUrl}
                 alt={lipstickImage.description}
                 fill
-                className="object-cover"
+                className="object-cover rounded-sm"
                 data-ai-hint={lipstickImage.imageHint}
+                priority
               />
+            ) : (
+               <div className="w-full h-full bg-white/5 flex items-center justify-center">
+                 <p className="text-xs skin-lips-heading text-foreground/20">Image non disponible</p>
+               </div>
             )}
           </div>
           <div className="space-y-8">
-            <span className="text-xs skin-lips-heading text-primary">L'INNOVATION</span>
+            <span className="text-xs skin-lips-heading text-primary uppercase">L'Innovation</span>
             <h2 className="text-4xl md:text-6xl font-headline uppercase leading-tight">L'ART DU <br/><span className="gold-gradient">MAQUILLAGE-SOIN</span></h2>
             <p className="text-foreground/60 leading-relaxed max-w-lg">
-              Nos produits, comme notre nouveau rouge à lèvres signature, sont élaborés avec une précision d'orfèvre. Nous marions la puissance régénératrice de l'or 24 carats aux pigments les plus purs pour un résultat qui sublime autant qu'il soigne.
+              Chaque création, tel que notre rouge à lèvres signature, est élaborée avec une précision d'orfèvre. Nous marions la puissance régénératrice de l'or 24 carats aux pigments les plus purs pour un résultat qui sublime autant qu'il soigne.
             </p>
             <div className="grid grid-cols-2 gap-8 pt-6">
               <div>
@@ -152,7 +157,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Sticky Bottom Bar */}
+      {/* Barre collante en bas */}
       <div className={`fixed bottom-0 left-0 w-full z-[100] transition-all duration-700 transform ${showSticky ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'}`}>
         <div className="container mx-auto px-4 pb-4">
           <div className="bg-black/80 backdrop-blur-2xl border border-white/10 p-4 flex items-center justify-between rounded-sm glass-card gold-glow">

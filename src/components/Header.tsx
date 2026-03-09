@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -41,10 +40,10 @@ export function Header() {
         const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
         setWalletAddress(accounts[0]);
       } catch (error) {
-        console.error("User denied account access", error);
+        console.error("L'utilisateur a refusé l'accès au compte", error);
       }
     } else {
-      alert("MetaMask is not installed!");
+      alert("MetaMask n'est pas installé !");
     }
   };
 
@@ -60,9 +59,8 @@ export function Header() {
         <div className="flex items-center gap-4">
           <SidebarTrigger className="text-foreground/60 hover:text-primary transition-colors" />
           
-          {/* Desktop Navigation Links - Partially hidden as they are in Sidebar now, but kept for luxury feel if needed */}
           <nav className="hidden lg:flex items-center space-x-8 ml-8">
-            <Link href="/shop" className="text-[10px] aura-heading hover:text-primary transition-colors duration-300">BOUTIQUE</Link>
+            <Link href="/shop" className="text-[10px] skin-lips-heading hover:text-primary transition-colors duration-300">BOUTIQUE</Link>
           </nav>
         </div>
 
@@ -77,9 +75,9 @@ export function Header() {
             variant="ghost"
             size="sm"
             onClick={connectWallet}
-            className="hidden xl:flex text-[9px] aura-heading border border-primary/20 hover:border-primary/50 text-primary h-8"
+            className="hidden xl:flex text-[9px] skin-lips-heading border border-primary/20 hover:border-primary/50 text-primary h-8"
           >
-            {walletAddress ? `${walletAddress.slice(0, 6)}...${walletAddress.slice(-4)}` : "CONNECT WALLET"}
+            {walletAddress ? `${walletAddress.slice(0, 6)}...${walletAddress.slice(-4)}` : "CONNECTER WALLET"}
           </Button>
 
           <Link href="/account" className="text-foreground/60 hover:text-primary transition-colors">

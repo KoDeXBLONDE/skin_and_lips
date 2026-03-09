@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -14,7 +13,7 @@ export default function AboutPage() {
       <div className="container mx-auto px-6 pt-32 pb-32">
         <header className="mb-24 text-center">
           <h1 className="text-5xl md:text-8xl font-headline gold-gradient uppercase mb-6 leading-none">L'Art de SKIN & LiPS</h1>
-          <p className="aura-serif italic text-foreground/60 max-w-2xl mx-auto text-lg">
+          <p className="skin-lips-serif italic text-foreground/60 max-w-2xl mx-auto text-lg">
             "Redéfinir le luxe par la pureté de l'or et l'excellence botanique."
           </p>
         </header>
@@ -48,21 +47,21 @@ export default function AboutPage() {
           <div className="glass-card p-12 rounded-sm border-white/5">
             <div className="w-1px h-12 bg-primary mx-auto mb-8" />
             <h3 className="font-headline text-lg mb-6">PURETÉ</h3>
-            <p className="text-sm text-foreground/40 aura-serif">
+            <p className="text-sm text-foreground/40 skin-lips-serif">
               Des extraits naturels rigoureusement sélectionnés pour leur efficacité et leur douceur.
             </p>
           </div>
           <div className="glass-card p-12 rounded-sm border-white/5">
             <div className="w-1px h-12 bg-primary mx-auto mb-8" />
             <h3 className="font-headline text-lg mb-6">PERFORMANCE</h3>
-            <p className="text-sm text-foreground/40 aura-serif">
+            <p className="text-sm text-foreground/40 skin-lips-serif">
               Une action ciblée et des résultats visibles dès les premières applications.
             </p>
           </div>
           <div className="glass-card p-12 rounded-sm border-white/5">
             <div className="w-1px h-12 bg-primary mx-auto mb-8" />
             <h3 className="font-headline text-lg mb-6">PRESTIGE</h3>
-            <p className="text-sm text-foreground/40 aura-serif">
+            <p className="text-sm text-foreground/40 skin-lips-serif">
               Une expérience sensorielle inégalée, de la texture au packaging d'exception.
             </p>
           </div>

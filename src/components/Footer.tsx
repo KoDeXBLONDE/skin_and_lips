@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -36,7 +35,6 @@ export function Footer() {
             <ul className="space-y-4">
               <li><Link href="/legal/terms" className="text-sm text-foreground/60 hover:text-primary transition-colors">Conditions Générales</Link></li>
               <li><Link href="/legal/privacy" className="text-sm text-foreground/60 hover:text-primary transition-colors">Confidentialité</Link></li>
-              <li><Link href="/shipping" className="text-sm text-foreground/60 hover:text-primary transition-colors">Livraison</Link></li>
             </ul>
           </div>
 
@@ -55,10 +53,10 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col md:flex-row items-center justify-between pt-12 border-t border-white/5">
-          <p className="text-[10px] aura-heading text-foreground/40 mb-4 md:mb-0">© 2024 SKIN & LiPS COSMETICS. TOUS DROITS RÉSERVÉS.</p>
+          <p className="text-[10px] skin-lips-heading text-foreground/40 mb-4 md:mb-0">© 2024 SKIN & LiPS COSMETICS. TOUS DROITS RÉSERVÉS.</p>
           <div className="flex space-x-6">
-            <span className="text-[10px] aura-heading text-foreground/40">INSTAGRAM</span>
-            <span className="text-[10px] aura-heading text-foreground/40">TIKTOK</span>
+            <span className="text-[10px] skin-lips-heading text-foreground/40">INSTAGRAM</span>
+            <span className="text-[10px] skin-lips-heading text-foreground/40">TIKTOK</span>
           </div>
         </div>
       </div>

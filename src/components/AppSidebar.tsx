@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -11,8 +10,7 @@ import {
   User, 
   Home,
   Instagram,
-  Facebook,
-  ExternalLink
+  Facebook
 } from 'lucide-react';
 import {
   Sidebar,
@@ -31,7 +29,7 @@ import { cn } from '@/lib/utils';
 const navItems = [
   { name: 'ACCUEIL', href: '/', icon: Home },
   { name: 'BOUTIQUE', href: '/shop', icon: ShoppingBag },
-  { name: 'L\'ART DE SKIN & LiPS', href: '/about', icon: Info },
+  { name: "L'ART DE SKIN & LiPS", href: '/about', icon: Info },
   { name: 'CONTACT', href: '/contact', icon: Mail },
 ];
 
@@ -43,13 +41,13 @@ export function AppSidebar() {
       <SidebarHeader className="p-6">
         <Link href="/" className="group">
           <h2 className="text-xl font-headline tracking-tighter gold-gradient">SKIN & LiPS</h2>
-          <p className="text-[8px] aura-heading text-foreground/40 mt-1 tracking-[0.2em]">HUILES PRÉCIEUSES</p>
+          <p className="text-[8px] skin-lips-heading text-foreground/40 mt-1 tracking-[0.2em]">HUILES PRÉCIEUSES</p>
         </Link>
       </SidebarHeader>
 
-      <SidebarContent>
+      <SidebarContent className="scrollbar-hide">
         <SidebarGroup>
-          <SidebarGroupLabel className="text-[10px] aura-heading text-primary/60 px-4 mb-2">MENU PRINCIPAL</SidebarGroupLabel>
+          <SidebarGroupLabel className="text-[10px] skin-lips-heading text-primary/60 px-4 mb-2">MENU PRINCIPAL</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {navItems.map((item) => (
@@ -63,7 +61,7 @@ export function AppSidebar() {
                       )}
                     >
                       <item.icon className={cn("w-4 h-4", pathname === item.href ? "text-primary" : "text-foreground/40")} />
-                      <span className="text-[10px] aura-heading">{item.name}</span>
+                      <span className="text-[10px] skin-lips-heading">{item.name}</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -73,11 +71,11 @@ export function AppSidebar() {
         </SidebarGroup>
 
         <SidebarGroup className="mt-4">
-          <SidebarGroupLabel className="text-[10px] aura-heading text-primary/60 px-4 mb-2">COMPTE</SidebarGroupLabel>
+          <SidebarGroupLabel className="text-[10px] skin-lips-heading text-primary/60 px-4 mb-2">COMPTE</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton asChild tooltip="Mon Compte" className="h-12 px-4">
+                <SidebarMenuButton asChild tooltip="Mon Profil" className="h-12 px-4">
                   <Link 
                     href="/account"
                     className={cn(
@@ -86,7 +84,7 @@ export function AppSidebar() {
                     )}
                   >
                     <User className="w-4 h-4 text-foreground/40" />
-                    <span className="text-[10px] aura-heading">PROFIL</span>
+                    <span className="text-[10px] skin-lips-heading">PROFIL</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -105,7 +103,7 @@ export function AppSidebar() {
               <Facebook className="w-4 h-4" />
             </Link>
           </div>
-          <p className="text-[8px] aura-heading text-foreground/20 leading-loose">
+          <p className="text-[8px] skin-lips-heading text-foreground/20 leading-loose">
             © 2024 SKIN & LiPS COSMETICS.<br />TOUS DROITS RÉSERVÉS.
           </p>
         </div>

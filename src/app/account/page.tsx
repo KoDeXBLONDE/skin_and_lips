@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from 'react';
@@ -31,7 +30,7 @@ export default function AccountPage() {
           <aside className="lg:w-64 space-y-2">
             <div className="mb-10 text-center lg:text-left">
               <h1 className="text-2xl font-headline gold-gradient mb-2 uppercase">Mon Compte</h1>
-              <p className="text-[10px] aura-heading text-foreground/40">MEMBRE PRIVILÈGE SKIN & LiPS</p>
+              <p className="text-[10px] skin-lips-heading text-foreground/40">MEMBRE PRIVILÈGE SKIN & LiPS</p>
             </div>
             
             {tabs.map((tab) => (
@@ -44,13 +43,13 @@ export default function AccountPage() {
                 )}
               >
                 <tab.icon className={cn("w-4 h-4 mr-4", activeTab === tab.id ? "text-black" : "text-primary")} />
-                <span className="text-[10px] aura-heading">{tab.name}</span>
+                <span className="text-[10px] skin-lips-heading">{tab.name}</span>
               </button>
             ))}
             
             <button className="w-full flex items-center px-6 py-4 rounded-sm transition-all duration-300 text-destructive hover:bg-destructive/10 mt-8">
               <LogOut className="w-4 h-4 mr-4" />
-              <span className="text-[10px] aura-heading">DÉCONNEXION</span>
+              <span className="text-[10px] skin-lips-heading">DÉCONNEXION</span>
             </button>
           </aside>
 
@@ -61,15 +60,15 @@ export default function AccountPage() {
                 <h2 className="text-2xl font-headline uppercase mb-10">Détails du Profil</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
                   <div className="space-y-2">
-                    <Label className="text-[10px] aura-heading text-foreground/40">PRÉNOM</Label>
+                    <Label className="text-[10px] skin-lips-heading text-foreground/40">PRÉNOM</Label>
                     <Input defaultValue="Elena" className="bg-transparent border-white/10" />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[10px] aura-heading text-foreground/40">NOM</Label>
+                    <Label className="text-[10px] skin-lips-heading text-foreground/40">NOM</Label>
                     <Input defaultValue="Vieri" className="bg-transparent border-white/10" />
                   </div>
                   <div className="space-y-2 md:col-span-2">
-                    <Label className="text-[10px] aura-heading text-foreground/40">EMAIL</Label>
+                    <Label className="text-[10px] skin-lips-heading text-foreground/40">EMAIL</Label>
                     <Input defaultValue="elena.v@luxury.com" className="bg-transparent border-white/10" />
                   </div>
                 </div>
@@ -95,7 +94,7 @@ export default function AccountPage() {
                       </div>
                       <div className="text-center sm:text-right">
                         <p className="font-headline text-sm mb-2">{order.total}</p>
-                        <span className="inline-flex items-center text-[10px] aura-heading text-primary bg-primary/10 px-3 py-1 rounded-full">
+                        <span className="inline-flex items-center text-[10px] skin-lips-heading text-primary bg-primary/10 px-3 py-1 rounded-full">
                           <CheckCircle2 className="w-3 h-3 mr-2" /> {order.status}
                         </span>
                       </div>
@@ -108,7 +107,7 @@ export default function AccountPage() {
             {activeTab === 'wishlist' && (
               <div className="text-center py-20">
                 <Heart className="w-12 h-12 text-foreground/10 mx-auto mb-6" />
-                <p className="aura-serif italic text-foreground/40">Votre liste de souhaits est vide.</p>
+                <p className="skin-lips-serif italic text-foreground/40">Votre liste de souhaits est vide.</p>
               </div>
             )}
           </section>

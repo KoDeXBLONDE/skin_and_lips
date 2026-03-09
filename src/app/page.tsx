@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -51,11 +50,11 @@ export default function Home() {
         
         <div className="relative z-20 text-center container mx-auto px-6">
           <div className="overflow-hidden mb-4">
-            <h2 className="text-5xl md:text-9xl font-headline tracking-tighter aura-heading animate-fade-in">
-              SKIN <span className="aura-serif gold-gradient italic font-serif">& LiPS</span>
+            <h2 className="text-5xl md:text-9xl font-headline tracking-tighter skin-lips-heading animate-fade-in">
+              SKIN <span className="skin-lips-serif gold-gradient italic font-serif">& LiPS</span>
             </h2>
           </div>
-          <p className="text-sm md:text-lg text-foreground/70 max-w-lg mx-auto mb-10 aura-serif font-light animate-fade-in [animation-delay:200ms]">
+          <p className="text-sm md:text-lg text-foreground/70 max-w-lg mx-auto mb-10 skin-lips-serif font-light animate-fade-in [animation-delay:200ms]">
             L'excellence d'un soin infusé à l'or pur pour une peau et des lèvres sublimées.
           </p>
           <Link href="/shop" className="animate-fade-in [animation-delay:400ms]">
@@ -67,7 +66,7 @@ export default function Home() {
 
         <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center">
           <div className="w-[1px] h-20 bg-gradient-to-b from-primary/80 to-transparent" />
-          <span className="text-[10px] aura-heading text-primary mt-4 tracking-widest">SCROLL</span>
+          <span className="text-[10px] skin-lips-heading text-primary mt-4 tracking-widest">SCROLL</span>
         </div>
       </section>
 
@@ -76,10 +75,10 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row items-end justify-between mb-20">
             <div>
-              <span className="text-xs aura-heading text-primary mb-4 block">LA COLLECTION</span>
+              <span className="text-xs skin-lips-heading text-primary mb-4 block">LA COLLECTION</span>
               <h2 className="text-4xl md:text-6xl font-headline gold-gradient uppercase">LES ESSENTIELS</h2>
             </div>
-            <Link href="/shop" className="group flex items-center text-xs aura-heading mt-6 md:mt-0 hover:text-primary transition-colors">
+            <Link href="/shop" className="group flex items-center text-xs skin-lips-heading mt-6 md:mt-0 hover:text-primary transition-colors">
               TOUT VOIR <ChevronRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
@@ -96,7 +95,7 @@ export default function Home() {
       <section className="relative h-[80vh] overflow-hidden group">
         <Image
           src="https://images.unsplash.com/photo-1596462502278-27bfad450216?auto=format&fit=crop&q=80&w=1600"
-          alt="Campaign"
+          alt="Campagne"
           fill
           className="object-cover transition-transform duration-[3s] group-hover:scale-110"
         />
@@ -105,7 +104,7 @@ export default function Home() {
           <div className="text-center p-12 glass-card max-w-2xl mx-4">
             <Sparkles className="w-8 h-8 text-primary mx-auto mb-6" />
             <h2 className="text-3xl md:text-5xl font-headline mb-6 uppercase tracking-tighter">L'Éclat Éternel</h2>
-            <p className="text-sm aura-serif italic mb-8">
+            <p className="text-sm skin-lips-serif italic mb-8">
               "Comme un baiser de soleil sur la peau, SKIN & LiPS transforme votre rituel quotidien en un instant de pure magie."
             </p>
             <Link href="/about">
@@ -122,16 +121,16 @@ export default function Home() {
             <div className="absolute inset-0 border border-primary/20 -translate-x-6 translate-y-6" />
             <Image
               src="https://images.unsplash.com/photo-1590439471364-192aa70c0b53?auto=format&fit=crop&q=80&w=800"
-              alt="Detail"
+              alt="Détail"
               fill
               className="object-cover"
             />
           </div>
           <div className="space-y-8">
-            <span className="text-xs aura-heading text-primary">INGRÉDIENTS</span>
+            <span className="text-xs skin-lips-heading text-primary">INGRÉDIENTS</span>
             <h2 className="text-4xl md:text-6xl font-headline uppercase leading-tight">OR PUR & <br/><span className="gold-gradient">SOIE VÉGÉTALE</span></h2>
             <p className="text-foreground/60 leading-relaxed max-w-lg">
-              Nos formules sont élaborées dans nos laboratoires suisses, alliant la puissance régénératrice de l'or 24 carats aux bienfaits des huiles botaniques les plus rares. Chaque flacon est une promesse d'excellence.
+              Nos formules sont élaborées avec soin, alliant la puissance régénératrice de l'or 24 carats aux bienfaits des huiles botaniques les plus rares. Chaque flacon est une promesse d'excellence.
             </p>
             <div className="grid grid-cols-2 gap-8 pt-6">
               <div>
@@ -156,7 +155,7 @@ export default function Home() {
                 <Image src={heroProduct.image} alt={heroProduct.name} fill className="object-cover" />
               </div>
               <div>
-                <h4 className="text-[10px] aura-heading text-primary">PRODUIT VEDETTE</h4>
+                <h4 className="text-[10px] skin-lips-heading text-primary">PRODUIT VEDETTE</h4>
                 <p className="text-xs font-headline uppercase">{heroProduct.name}</p>
               </div>
             </div>
@@ -166,7 +165,7 @@ export default function Home() {
               </span>
               <Button 
                 onClick={() => addToCart(heroProduct)}
-                className="bg-primary text-primary-foreground text-[10px] aura-heading px-6 h-10 hover:bg-primary/80"
+                className="bg-primary text-primary-foreground text-[10px] skin-lips-heading px-6 h-10 hover:bg-primary/80"
               >
                 ACHAT RAPIDE
               </Button>

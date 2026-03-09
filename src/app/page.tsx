@@ -101,7 +101,7 @@ export default function Home() {
       {/* 2. Section Campagne (Pleine largeur avec Zoom et Dégradé) */}
       <section className="relative w-full aspect-[3/2] md:aspect-[21/9] overflow-hidden group">
         <Image
-          src={lipstickImage?.imageUrl || "/à-lèvres.png"}
+          src="/a-levre.png"
           alt="Campagne SKIN & LiPS"
           fill
           className="object-cover transition-transform duration-[1000ms] group-hover:scale-105"
@@ -127,20 +127,13 @@ export default function Home() {
         <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
           <div className="relative aspect-square max-w-md mx-auto w-full">
             <div className="absolute inset-0 border border-primary/20 -translate-x-6 translate-y-6" />
-            {lipstickImage ? (
-              <Image
-                src={lipstickImage.imageUrl}
-                alt={lipstickImage.description}
-                fill
-                className="object-cover rounded-sm"
-                data-ai-hint={lipstickImage.imageHint}
-                priority
-              />
-            ) : (
-               <div className="w-full h-full bg-white/5 flex items-center justify-center">
-                 <p className="text-xs skin-lips-heading text-foreground/20">Image non disponible</p>
-               </div>
-            )}
+            <Image
+              src="/a-levre.png"
+              alt="Innovation SKIN & LiPS"
+              fill
+              className="object-cover rounded-sm"
+              priority
+            />
           </div>
           <div className="space-y-8">
             <span className="text-xs skin-lips-heading text-primary uppercase">L'Innovation</span>

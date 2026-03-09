@@ -22,7 +22,7 @@ export const products: Product[] = [
     price: 4000,
     color: 'bg-[#FFD700]',
     category: 'Lips',
-    image: '/à-lèvres.png',
+    image: '/a-levre.png',
     benefits: ['Hydratation longue durée', 'Fini ultra-brillant', 'Pépites d\'or véritables'],
     ingredients: 'Huile de ricin bio, Vitamine E, Or 24K pur, Arôme naturel de vanille.',
     usage: 'Appliquer directement sur les lèvres ou par-dessus votre rouge à lèvres préféré pour un éclat supplémentaire.'

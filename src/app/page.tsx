@@ -117,7 +117,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Section Innovation avec l'image du rouge à lèvres */}
+      {/* Section Innovation avec l'image locale */}
       <section className="py-32 bg-[#050505]">
         <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
           <div className="relative aspect-square max-w-md mx-auto w-full">

@@ -114,7 +114,7 @@ export default function Home() {
             <h2 className="text-3xl md:text-6xl font-headline mb-6 uppercase tracking-tighter gold-gradient drop-shadow-2xl">
               L'Éclat Éternel
             </h2>
-            <p className="text-sm md:text-xl skin-lips-serif italic mb-10 text-foreground/90 leading-relaxed font-medium drop-shadow-md">
+            <p className="text-sm md:text-xl skin-lips-serif italic mb-10 text-secondary leading-relaxed font-medium drop-shadow-md">
               "Comme un baiser de soleil sur la peau, SKIN & LiPS transforme votre rituel quotidien en un instant de pure magie."
             </p>
             <Link href="/about">
@@ -129,7 +129,7 @@ export default function Home() {
       {/* Section Innovation - Résolution Cristalline */}
       <section className="py-24 bg-[#0a0a0a]">
         <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-          <div className="relative aspect-square max-w-md mx-auto w-full">
+          <div className="relative aspect-square max-w-lg mx-auto w-full">
             <div className="absolute inset-0 border border-primary/20 -translate-x-4 translate-y-4" />
             <Image
               src="/img.png"
@@ -144,7 +144,7 @@ export default function Home() {
             <span className="text-xs skin-lips-heading text-primary uppercase">L'Innovation</span>
             <h2 className="text-4xl md:text-6xl font-headline uppercase leading-tight">L'ART DU <br/><span className="gold-gradient">MAQUILLAGE-SOIN</span></h2>
             <p className="text-foreground/60 leading-relaxed max-w-lg text-lg">
-              Chaque création est élaborée avec une précision d'orfèvre. Nous marions la puissance régénératrice de l'or 24 carats aux pigments les plus purs pour un résultat qui sublime autant qu'il soigne.
+              Chaque création est élaborée avec une précision d'orfèvre. Nous marions la puissance régénératrice de l'or 24 carats aux pigments les plus purs pour un résultat qui sublime autant qu'il souligne.
             </p>
             <div className="grid grid-cols-2 gap-10 pt-4">
               <div>

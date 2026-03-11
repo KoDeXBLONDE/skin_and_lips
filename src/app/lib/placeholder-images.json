@@ -9,14 +9,14 @@
     {
       "id": "body-oil-main",
       "description": "Huile de corps scintillante à l'or 24K",
-      "imageUrl": "/img.png",
+      "imageUrl": "/pe10.png",
       "imageHint": "body oil gold luxury"
     },
     {
       "id": "pack-luxury-main",
       "description": "Coffret prestige SKIN & LiPS",
       "imageUrl": "/a-levre.png",
-      "imageHint": "cosmetics gift box gold"
+      "imageHint": "cosmetics gold gift"
     }
   ]
 }

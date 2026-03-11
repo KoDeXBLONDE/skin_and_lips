@@ -34,7 +34,7 @@ export const products: Product[] = [
     price: 8000,
     color: 'bg-[#B8860B]',
     category: 'Body',
-    image: '/img.png',
+    image: '/pe10.png',
     benefits: ['Absorption rapide', 'Parfum divin', 'Éclat doré immédiat'],
     ingredients: 'Huile d\'argan, Huile de jojoba, Squalane végétal, Particules minérales d\'or.',
     usage: 'Masser sur une peau propre et sèche, idéalement après la douche, pour une peau satinée.'

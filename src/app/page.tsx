@@ -133,7 +133,7 @@ export default function Home() {
           <div className="relative aspect-square max-w-lg mx-auto w-full">
             <div className="absolute inset-0 border border-primary/20 -translate-x-4 translate-y-4" />
             <Image
-              src="/img.png"
+              src="/pe10.png"
               alt="Innovation SKIN & LiPS"
               fill
               unoptimized

@@ -23,12 +23,13 @@ export function ProductCard({ product }: { product: Product }) {
       {/* Conteneur Image avec fond subtil */}
       <Link href={`/product/${product.id}`} className={cn(
         "block overflow-hidden rounded-sm aspect-[3/4] relative group-hover:shadow-[0_0_40px_rgba(230,179,37,0.15)] transition-all duration-700",
-        "bg-[#111111]" // Fond neutre pour ne pas altérer l'image
+        "bg-[#111111]"
       )}>
         <Image
           src={product.image}
           alt={product.name}
           fill
+          unoptimized
           className="object-cover transition-transform duration-1000 group-hover:scale-110"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
@@ -36,7 +37,7 @@ export function ProductCard({ product }: { product: Product }) {
         {/* Overlay noir progressif au survol */}
         <div className="absolute inset-0 bg-black opacity-0 group-hover:opacity-20 transition-opacity duration-700" />
         
-        {/* Bouton d'ajout rapide (visible au survol) */}
+        {/* Bouton d'ajout rapide */}
         <div className="absolute bottom-0 left-0 w-full p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out z-20">
           <Button
             onClick={(e) => {

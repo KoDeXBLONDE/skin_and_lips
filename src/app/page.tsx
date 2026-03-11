@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -73,7 +74,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Grille de Collection - Espacement réduit */}
+      {/* Grille de Collection */}
       <section className="py-16 bg-[#0a0a0a] relative overflow-hidden">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row items-end justify-between mb-12">
@@ -94,14 +95,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. Section Campagne - Immersive & Haute Résolution */}
+      {/* 2. Section Campagne - Résolution Maximale */}
       <section className="relative w-full aspect-[3/2] md:aspect-[21/9] overflow-hidden group">
         <Image
           src="/a-levre.png"
           alt="Campagne SKIN & LiPS"
           fill
           priority
-          quality={100}
+          unoptimized
           className="object-cover transition-transform duration-[1000ms] group-hover:scale-105"
           sizes="100vw"
         />
@@ -120,7 +121,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Section Innovation - Espacement réduit et Qualité Optimale */}
+      {/* Section Innovation - Résolution Cristalline */}
       <section className="py-16 bg-[#0a0a0a]">
         <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="relative aspect-square max-w-lg mx-auto w-full">
@@ -129,7 +130,7 @@ export default function Home() {
               src="/img.png"
               alt="Innovation SKIN & LiPS"
               fill
-              quality={100}
+              unoptimized
               priority
               className="object-cover rounded-sm shadow-2xl"
               sizes="(max-width: 1024px) 100vw, 512px"
@@ -161,7 +162,7 @@ export default function Home() {
           <div className="bg-black/80 backdrop-blur-2xl border border-white/10 p-4 flex items-center justify-between rounded-sm glass-card gold-glow">
             <div className="flex items-center space-x-4">
               <div className="relative w-12 h-12 rounded-sm overflow-hidden hidden sm:block">
-                <Image src={heroProduct.image} alt={heroProduct.name} fill className="object-cover" />
+                <Image src={heroProduct.image} alt={heroProduct.name} fill unoptimized className="object-cover" />
               </div>
               <div>
                 <h4 className="text-[10px] skin-lips-heading text-primary">PRODUIT VEDETTE</h4>

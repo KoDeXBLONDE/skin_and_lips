@@ -12,7 +12,6 @@ import { ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCart } from '@/components/CartProvider';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
   const [showSticky, setShowSticky] = useState(false);
@@ -31,7 +30,6 @@ export default function Home() {
 
   const featuredProducts = products.slice(0, 3);
   const heroProduct = products[0];
-  const lipstickImage = PlaceHolderImages.find(img => img.id === 'lipstick-main');
 
   return (
     <main className="min-h-screen">
@@ -49,7 +47,6 @@ export default function Home() {
           >
             <source src="/video.mp4" type="video/mp4" />
           </video>
-          {/* Overlay dégradé immersif selon les directives exactes */}
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-[#0a0a0a]" />
         </div>
         
@@ -106,7 +103,6 @@ export default function Home() {
           fill
           className="object-cover transition-transform duration-[1000ms] group-hover:scale-105"
         />
-        {/* Dégradé fluide pour la transition */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
         
         <div className="absolute inset-0 flex items-center justify-center">

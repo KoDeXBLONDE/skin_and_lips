@@ -35,12 +35,14 @@
     
     /* Couleurs personnalisées */
     --rose-doux: 340 70% 90%;
+    --caramel-gold: 35 60% 65%;
   }
 }
 
 @layer components {
   .gold-gradient {
     background: linear-gradient(135deg, #E6B325 0%, #FFF5D1 50%, #B8860B 100%);
+    -webkit-background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -77,6 +79,10 @@
 
   .text-rose-doux {
     color: hsl(var(--rose-doux));
+  }
+
+  .text-caramel-gold {
+    color: hsl(var(--caramel-gold));
   }
 }
 

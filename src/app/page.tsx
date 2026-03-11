@@ -113,7 +113,7 @@ export default function Home() {
             <h2 className="text-3xl md:text-6xl font-headline mb-6 uppercase tracking-tighter gold-gradient drop-shadow-2xl">
               L'Éclat Éternel
             </h2>
-            <p className="text-sm md:text-xl skin-lips-serif italic mb-10 text-rose-doux leading-relaxed font-medium drop-shadow-md">
+            <p className="text-sm md:text-xl skin-lips-serif italic mb-10 text-caramel-gold leading-relaxed font-medium drop-shadow-md">
               "Comme un baiser de soleil sur la peau, SKIN & LiPS transforme votre rituel quotidien en un instant de pure magie."
             </p>
             <Link href="/about">

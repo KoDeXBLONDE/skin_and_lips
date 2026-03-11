@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -94,7 +95,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. Section Campagne - Adaptée à l'arrière-plan avec flou réduit */}
+      {/* 2. Section Campagne - Animation de slide ajoutée au contenu */}
       <section className="relative w-full aspect-[3/2] md:aspect-[21/9] overflow-hidden group">
         <Image
           src="/a-levre.png"
@@ -109,7 +110,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60 pointer-events-none" />
         
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center p-12 max-w-2xl mx-4 backdrop-blur-[1px] bg-black/2 rounded-sm">
+          <div className="text-center p-12 max-w-2xl mx-4 backdrop-blur-[1px] bg-black/2 rounded-sm animate-slide-up">
             <h2 className="text-3xl md:text-6xl font-headline mb-6 uppercase tracking-tighter gold-gradient drop-shadow-2xl">
               L'Éclat Éternel
             </h2>

@@ -124,7 +124,7 @@ export default function Home() {
           <div className="relative aspect-square max-w-md mx-auto w-full">
             <div className="absolute inset-0 border border-primary/20 -translate-x-6 translate-y-6" />
             <Image
-              src="/a-levre.png"
+              src="/transparent.png"
               alt="Innovation SKIN & LiPS"
               fill
               className="object-cover rounded-sm"

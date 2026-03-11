@@ -125,7 +125,7 @@ export default function Home() {
           <div className="relative aspect-square max-w-lg mx-auto w-full">
             <div className="absolute inset-0 border border-primary/20 -translate-x-6 translate-y-6" />
             <Image
-              src="/eclatante.png"
+              src="/img.png"
               alt="Innovation SKIN & LiPS"
               fill
               quality={100}

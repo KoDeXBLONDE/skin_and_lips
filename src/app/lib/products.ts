@@ -35,7 +35,7 @@ export const products: Product[] = [
     price: 8000,
     color: 'bg-[#B8860B]',
     category: 'Body',
-    image: '/corps.png',
+    image: '/eclatante.png',
     benefits: ['Absorption rapide', 'Parfum divin', 'Éclat doré immédiat'],
     ingredients: 'Huile d\'argan, Huile de jojoba, Squalane végétal, Particules minérales d\'or.',
     usage: 'Masser sur une peau propre et sèche, idéalement après la douche, pour une peau satinée.'
@@ -74,7 +74,7 @@ export const products: Product[] = [
     price: 35000,
     color: 'bg-[#000000]',
     category: 'Packs',
-    image: '/pack-signature.png',
+    image: '/a-levre.png',
     benefits: ['Collection complète', 'Coffret collector numéroté', 'Accès prioritaire aux nouveautés'],
     ingredients: 'Toutes nos formules exclusives réunies.',
     usage: 'Découvrez l\'art du soin SKIN & LiPS dans sa forme la plus pure.'

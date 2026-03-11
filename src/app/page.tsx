@@ -95,7 +95,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. Section Campagne - Animation de slide ajoutée au contenu */}
+      {/* 2. Section Campagne */}
       <section className="relative w-full aspect-[3/2] md:aspect-[21/9] overflow-hidden group">
         <Image
           src="/a-levre.png"
@@ -106,21 +106,18 @@ export default function Home() {
           className="object-cover transition-transform duration-[1500ms] group-hover:scale-105"
           sizes="100vw"
         />
-        {/* Overlay progressif pour immersion */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60 pointer-events-none" />
         
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center p-12 max-w-2xl mx-4 backdrop-blur-[1px] bg-black/2 rounded-sm animate-slide-up">
-            <h2 className="text-3xl md:text-6xl font-headline mb-6 uppercase tracking-tighter gold-gradient drop-shadow-2xl">
+          <div className="text-center p-12 max-w-2xl mx-4">
+            <h2 className="text-3xl md:text-6xl font-headline mb-6 uppercase tracking-tighter gold-gradient">
               L'Éclat Éternel
             </h2>
-            <div className="mb-10 inline-block bg-black/5 backdrop-blur-[2px] px-8 py-6 rounded-sm border border-white/5">
-              <p className="text-sm md:text-xl skin-lips-serif italic text-caramel-gold leading-relaxed font-medium drop-shadow-md max-w-lg mx-auto">
-                "Comme un baiser de soleil sur la peau, SKIN & LiPS transforme votre rituel quotidien en un instant de pure magie."
-              </p>
-            </div>
+            <p className="text-sm md:text-xl skin-lips-serif italic mb-10 text-foreground/90 leading-relaxed font-medium drop-shadow-md">
+              "Comme un baiser de soleil sur la peau, SKIN & LiPS transforme votre rituel quotidien en un instant de pure magie."
+            </p>
             <Link href="/about">
-              <Button variant="outline" className="block mx-auto border-primary text-primary hover:bg-primary hover:text-black font-headline text-[10px] px-12 h-14 tracking-widest transition-all duration-500 hover:scale-105">
+              <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-black font-headline text-[10px] px-10 h-14 tracking-widest transition-colors duration-500">
                 NOTRE PHILOSOPHIE
               </Button>
             </Link>
@@ -128,20 +125,52 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Section Innovation - Résolution Cristalline */}
+      {/* Section Innovation - Galerie Multi-Images */}
       <section className="py-24 bg-[#0a0a0a]">
         <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-          <div className="relative aspect-square max-w-lg mx-auto w-full">
-            <div className="absolute inset-0 border border-primary/20 -translate-x-4 translate-y-4" />
-            <Image
-              src="/pe10.png"
-              alt="Innovation SKIN & LiPS"
-              fill
-              unoptimized
-              className="object-cover rounded-sm shadow-2xl"
-              sizes="(max-width: 1024px) 100vw, 448px"
-            />
+          <div className="grid grid-cols-2 gap-4 max-w-lg mx-auto w-full">
+            <div className="space-y-4">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-sm border border-white/5 shadow-2xl">
+                <Image
+                  src="/pe10.png"
+                  alt="Innovation SKIN & LiPS 1"
+                  fill
+                  unoptimized
+                  className="object-cover transition-transform duration-700 hover:scale-110"
+                />
+              </div>
+              <div className="relative aspect-square overflow-hidden rounded-sm border border-white/5 shadow-2xl translate-x-4">
+                <Image
+                  src="/transparent.png"
+                  alt="Innovation SKIN & LiPS 2"
+                  fill
+                  unoptimized
+                  className="object-cover transition-transform duration-700 hover:scale-110"
+                />
+              </div>
+            </div>
+            <div className="space-y-4 pt-12">
+              <div className="relative aspect-square overflow-hidden rounded-sm border border-white/5 shadow-2xl -translate-x-4">
+                <Image
+                  src="/a-levre.png"
+                  alt="Innovation SKIN & LiPS 3"
+                  fill
+                  unoptimized
+                  className="object-cover transition-transform duration-700 hover:scale-110"
+                />
+              </div>
+              <div className="relative aspect-[3/4] overflow-hidden rounded-sm border border-white/5 shadow-2xl">
+                <Image
+                  src="/img.png"
+                  alt="Innovation SKIN & LiPS 4"
+                  fill
+                  unoptimized
+                  className="object-cover transition-transform duration-700 hover:scale-110"
+                />
+              </div>
+            </div>
           </div>
+          
           <div className="space-y-8">
             <span className="text-xs skin-lips-heading text-primary uppercase">L'Innovation</span>
             <h2 className="text-4xl md:text-6xl font-headline uppercase leading-tight">L'ART DU <br/><span className="gold-gradient">MAQUILLAGE-SOIN</span></h2>

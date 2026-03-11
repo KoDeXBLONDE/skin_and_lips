@@ -74,12 +74,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Grille de Collection */}
-      <section className="py-32 bg-[#0a0a0a] relative overflow-hidden">
+      {/* Grille de Collection - Espacement réduit */}
+      <section className="py-16 bg-[#0a0a0a] relative overflow-hidden">
         <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row items-end justify-between mb-20">
+          <div className="flex flex-col md:flex-row items-end justify-between mb-12">
             <div>
-              <span className="text-xs skin-lips-heading text-primary mb-4 block">LA COLLECTION</span>
+              <span className="text-xs skin-lips-heading text-primary mb-2 block">LA COLLECTION</span>
               <h2 className="text-4xl md:text-6xl font-headline gold-gradient uppercase">LES ESSENTIELS</h2>
             </div>
             <Link href="/shop" className="group flex items-center text-xs skin-lips-heading mt-6 md:mt-0 hover:text-primary transition-colors">
@@ -87,7 +87,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-20">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-16">
             {featuredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -118,9 +118,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Section Innovation */}
-      <section className="py-32 bg-[#0a0a0a]">
-        <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+      {/* Section Innovation - Espacement réduit */}
+      <section className="py-16 bg-[#0a0a0a]">
+        <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="relative aspect-square max-w-md mx-auto w-full">
             <div className="absolute inset-0 border border-primary/20 -translate-x-6 translate-y-6" />
             <Image
@@ -131,13 +131,13 @@ export default function Home() {
               priority
             />
           </div>
-          <div className="space-y-8">
+          <div className="space-y-6">
             <span className="text-xs skin-lips-heading text-primary uppercase">L'Innovation</span>
             <h2 className="text-4xl md:text-6xl font-headline uppercase leading-tight">L'ART DU <br/><span className="gold-gradient">MAQUILLAGE-SOIN</span></h2>
             <p className="text-foreground/60 leading-relaxed max-w-lg">
               Chaque création, tel que notre rouge à lèvres signature, est élaborée avec une précision d'orfèvre. Nous marions la puissance régénératrice de l'or 24 carats aux pigments les plus purs pour un résultat qui sublime autant qu'il soigne.
             </p>
-            <div className="grid grid-cols-2 gap-8 pt-6">
+            <div className="grid grid-cols-2 gap-8 pt-4">
               <div>
                 <h4 className="font-headline text-xs mb-2">PURETÉ</h4>
                 <p className="text-[10px] text-foreground/40 uppercase tracking-widest">Ingrédients 100% naturels</p>

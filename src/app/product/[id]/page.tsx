@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, use } from 'react';
@@ -15,11 +14,13 @@ import { notFound } from 'next/navigation';
 import { ProductCard } from '@/components/ProductCard';
 import { generateProductVisual } from '@/ai/flows/generate-visual-flow';
 import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
 
 export default function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const product = products.find(p => p.id === id);
   const { addToCart } = useCart();
+  const { toast } = useToast();
   const [quantity, setQuantity] = useState(1);
   const [isMounted, setIsMounted] = useState(false);
   const [generatedImage, setGeneratedImage] = useState<string | null>(null);
@@ -45,8 +46,16 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
         category: product.category === 'Lips' ? 'Soin des Lèvres' : product.category === 'Body' ? 'Soin du Corps' : 'Coffret Prestige'
       });
       setGeneratedImage(imageUrl);
-    } catch (error) {
-      console.error(error);
+      toast({
+        title: "Visuel généré",
+        description: "Votre visuel d'exception a été créé par l'IA.",
+      });
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Information de service",
+        description: error.message || "La génération d'image est temporairement indisponible.",
+      });
     } finally {
       setIsGenerating(false);
     }
@@ -62,10 +71,10 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
-          {/* Galerie avec design Dark Luxury */}
+          {/* Galerie */}
           <div className="space-y-6">
             <div className={cn(
-              "relative aspect-[3/4] w-full overflow-hidden rounded-sm group bg-[#111111]"
+              "relative aspect-[3/4] w-full overflow-hidden rounded-sm group bg-[#111111] border border-white/5"
             )}>
               <Image
                 src={generatedImage || product.image}
@@ -73,6 +82,7 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
                 fill
                 className="object-cover transition-all duration-700"
                 priority
+                quality={100}
               />
               {isGenerating && (
                 <div className="absolute inset-0 bg-black/60 backdrop-blur-sm flex flex-col items-center justify-center z-10">

@@ -107,12 +107,12 @@ export default function Home() {
         
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center p-12 max-w-2xl mx-4">
-            <h2 className="text-3xl md:text-5xl font-headline mb-6 uppercase tracking-tighter">L'Éclat Éternel</h2>
-            <p className="text-sm skin-lips-serif italic mb-8">
+            <h2 className="text-3xl md:text-5xl font-headline mb-6 uppercase tracking-tighter gold-gradient drop-shadow-xl">L'Éclat Éternel</h2>
+            <p className="text-sm md:text-lg skin-lips-serif italic mb-10 text-white drop-shadow-lg leading-relaxed">
               "Comme un baiser de soleil sur la peau, SKIN & LiPS transforme votre rituel quotidien en un instant de pure magie."
             </p>
             <Link href="/about">
-              <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary/10 font-headline text-xs px-8">NOTRE PHILOSOPHIE</Button>
+              <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary/10 font-headline text-[10px] px-10 h-12 tracking-widest transition-all hover:scale-105">NOTRE PHILOSOPHIE</Button>
             </Link>
           </div>
         </div>

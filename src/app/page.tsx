@@ -102,14 +102,14 @@ export default function Home() {
           alt="Campagne SKIN & LiPS"
           fill
           priority
-          quality={90}
+          quality={100}
           className="object-cover transition-transform duration-[1000ms] group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
         
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center p-12 max-w-2xl mx-4">
-            <h2 className="text-3xl md:text-5xl font-headline mb-6 uppercase tracking-tighter gold-gradient drop-shadow-2xl">L'Éclat Éternel</h2>
+            <h2 className="text-3xl md:text-5xl font-headline mb-6 uppercase tracking-tighter gold-gradient drop-shadow-[0_2px_15px_rgba(0,0,0,0.5)]">L'Éclat Éternel</h2>
             <p className="text-sm md:text-lg skin-lips-serif italic mb-10 text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] leading-relaxed font-medium">
               "Comme un baiser de soleil sur la peau, SKIN & LiPS transforme votre rituel quotidien en un instant de pure magie."
             </p>
@@ -123,15 +123,15 @@ export default function Home() {
       {/* Section Innovation - Espacement réduit */}
       <section className="py-16 bg-[#0a0a0a]">
         <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div className="relative aspect-square max-w-md mx-auto w-full">
+          <div className="relative aspect-square max-w-lg mx-auto w-full">
             <div className="absolute inset-0 border border-primary/20 -translate-x-6 translate-y-6" />
             <Image
               src="/eclatante.png"
               alt="Innovation SKIN & LiPS"
               fill
-              quality={90}
+              quality={100}
               priority
-              className="object-cover rounded-sm"
+              className="object-cover rounded-sm shadow-2xl"
             />
           </div>
           <div className="space-y-6">

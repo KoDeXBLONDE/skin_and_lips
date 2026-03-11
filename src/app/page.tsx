@@ -95,7 +95,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. Section Campagne (Pleine largeur avec Zoom et Dégradé) */}
+      {/* 2. Section Campagne - Immersive & Haute Résolution */}
       <section className="relative w-full aspect-[3/2] md:aspect-[21/9] overflow-hidden group">
         <Image
           src="/a-levre.png"
@@ -105,22 +105,22 @@ export default function Home() {
           quality={100}
           className="object-cover transition-transform duration-[1000ms] group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
         
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="text-center p-12 max-w-2xl mx-4">
-            <h2 className="text-3xl md:text-5xl font-headline mb-6 uppercase tracking-tighter gold-gradient drop-shadow-[0_2px_15px_rgba(0,0,0,0.5)]">L'Éclat Éternel</h2>
-            <p className="text-sm md:text-lg skin-lips-serif italic mb-10 text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] leading-relaxed font-medium">
+            <h2 className="text-3xl md:text-5xl font-headline mb-6 uppercase tracking-tighter gold-gradient drop-shadow-[0_2px_20px_rgba(0,0,0,0.7)]">L'Éclat Éternel</h2>
+            <p className="text-sm md:text-lg skin-lips-serif italic mb-10 text-white drop-shadow-[0_2px_15px_rgba(0,0,0,0.9)] leading-relaxed font-medium">
               "Comme un baiser de soleil sur la peau, SKIN & LiPS transforme votre rituel quotidien en un instant de pure magie."
             </p>
             <Link href="/about">
-              <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary/10 font-headline text-[10px] px-10 h-12 tracking-widest transition-all hover:scale-105 drop-shadow-lg">NOTRE PHILOSOPHIE</Button>
+              <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary/10 font-headline text-[10px] px-10 h-12 tracking-widest transition-all hover:scale-105 drop-shadow-xl">NOTRE PHILOSOPHIE</Button>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Section Innovation - Espacement réduit */}
+      {/* Section Innovation - Espacement réduit et Haute Résolution */}
       <section className="py-16 bg-[#0a0a0a]">
         <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="relative aspect-square max-w-lg mx-auto w-full">
@@ -138,7 +138,7 @@ export default function Home() {
             <span className="text-xs skin-lips-heading text-primary uppercase">L'Innovation</span>
             <h2 className="text-4xl md:text-6xl font-headline uppercase leading-tight">L'ART DU <br/><span className="gold-gradient">MAQUILLAGE-SOIN</span></h2>
             <p className="text-foreground/60 leading-relaxed max-w-lg">
-              Chaque création, tel que notre rouge à lèvres signature, est élaborée avec une précision d'orfèvre. Nous marions la puissance régénératrice de l'or 24 carats aux pigments les plus purs pour un résultat qui sublime autant qu'il soigne.
+              Chaque création est élaborée avec une précision d'orfèvre. Nous marions la puissance régénératrice de l'or 24 carats aux pigments les plus purs pour un résultat qui sublime autant qu'il soigne.
             </p>
             <div className="grid grid-cols-2 gap-8 pt-4">
               <div>

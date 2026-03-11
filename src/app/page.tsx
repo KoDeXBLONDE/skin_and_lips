@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -114,7 +113,7 @@ export default function Home() {
             <h2 className="text-3xl md:text-6xl font-headline mb-6 uppercase tracking-tighter gold-gradient drop-shadow-2xl">
               L'Éclat Éternel
             </h2>
-            <p className="text-sm md:text-xl skin-lips-serif italic mb-10 text-secondary leading-relaxed font-medium drop-shadow-md">
+            <p className="text-sm md:text-xl skin-lips-serif italic mb-10 text-rose-doux leading-relaxed font-medium drop-shadow-md">
               "Comme un baiser de soleil sur la peau, SKIN & LiPS transforme votre rituel quotidien en un instant de pure magie."
             </p>
             <Link href="/about">
@@ -149,7 +148,7 @@ export default function Home() {
             <div className="grid grid-cols-2 gap-10 pt-4">
               <div>
                 <h4 className="font-headline text-xs mb-3 text-primary">PURETÉ</h4>
-                <p className="text-[10px] text-foreground/40 uppercase tracking-widest leading-loose">Ingrédients 100% naturels sélectionnés avec soin.</p>
+                <p className="text-[10px] text-foreground/40 uppercase tracking-widest leading-loose">Ingrédients 100% naturels sélectionnés with soin.</p>
               </div>
               <div>
                 <h4 className="font-headline text-xs mb-3 text-primary">ÉCLAT</h4>

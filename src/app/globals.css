@@ -32,6 +32,9 @@
     --sidebar-accent-foreground: 45 78% 52%;
     --sidebar-border: 0 0% 15%;
     --sidebar-ring: 45 78% 52%;
+    
+    /* Couleurs personnalisées */
+    --rose-doux: 340 70% 90%;
   }
 }
 
@@ -70,6 +73,10 @@
 
   .skin-lips-serif {
     @apply font-body italic;
+  }
+
+  .text-rose-doux {
+    color: hsl(var(--rose-doux));
   }
 }
 

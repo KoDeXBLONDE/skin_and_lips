@@ -30,7 +30,7 @@ export const products: Product[] = [
     id: '2',
     name: 'Huile de Corps Éclatante',
     desc: 'Nourrit intensément et illumine la peau.',
-    fullDesc: 'Une huile sèche soyeuse qui pénètre instantanément pour nourrir la peau en profondeur. Les micro-particules d\'or laissent un voile scintillant élégant.',
+    fullDesc: 'Une huile sèche soyeyeuse qui pénètre instantanément pour nourrir la peau en profondeur. Les micro-particules d\'or laissent un voile scintillant élégant.',
     price: 8000,
     color: 'bg-[#B8860B]',
     category: 'Body',
@@ -47,7 +47,7 @@ export const products: Product[] = [
     price: 10000,
     color: 'bg-[#1a1a1a]',
     category: 'Packs',
-    image: '/pack-essentiel.png',
+    image: '/pe10.png',
     benefits: ['Format idéal pour le voyage', 'Coffret luxe inclus', 'Économie de 20%'],
     ingredients: 'Contient les ingrédients du Gloss 24K et de l\'Huile Corps Éclatante.',
     usage: 'Utiliser quotidiennement pour maintenir une peau et des lèvres parfaitement nourries.'
@@ -60,7 +60,7 @@ export const products: Product[] = [
     price: 20000,
     color: 'bg-[#2a2a2a]',
     category: 'Packs',
-    image: '/pack-nocturne.png',
+    image: '/pe10.png',
     benefits: ['Expérience sensorielle complète', 'Édition limitée', 'Bougie parfumée artisanale'],
     ingredients: 'Ingrédients premium certifiés bio et or pur.',
     usage: 'Le rituel parfait pour vos soirées de gala ou vos moments de détente luxueuse.'

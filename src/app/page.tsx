@@ -103,6 +103,7 @@ export default function Home() {
           priority
           quality={100}
           className="object-cover transition-transform duration-[1000ms] group-hover:scale-105"
+          sizes="100vw"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
         
@@ -119,7 +120,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Section Innovation - Espacement réduit et Haute Résolution */}
+      {/* Section Innovation - Espacement réduit et Qualité Optimale */}
       <section className="py-16 bg-[#0a0a0a]">
         <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="relative aspect-square max-w-lg mx-auto w-full">
@@ -131,6 +132,7 @@ export default function Home() {
               quality={100}
               priority
               className="object-cover rounded-sm shadow-2xl"
+              sizes="(max-width: 1024px) 100vw, 512px"
             />
           </div>
           <div className="space-y-6">

@@ -95,7 +95,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. Section Campagne - Résolution Maximale */}
+      {/* 2. Section Campagne - Adaptée à l'arrière-plan */}
       <section className="relative w-full aspect-[3/2] md:aspect-[21/9] overflow-hidden group">
         <Image
           src="/a-levre.png"
@@ -103,53 +103,57 @@ export default function Home() {
           fill
           priority
           unoptimized
-          className="object-cover transition-transform duration-[1000ms] group-hover:scale-105"
+          className="object-cover transition-transform duration-[1500ms] group-hover:scale-105"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+        {/* Overlay progressif pour immersion */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60 pointer-events-none" />
         
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center p-12 max-w-2xl mx-4">
-            <h2 className="text-3xl md:text-5xl font-headline mb-6 uppercase tracking-tighter gold-gradient drop-shadow-[0_2px_20px_rgba(0,0,0,0.7)]">L'Éclat Éternel</h2>
-            <p className="text-sm md:text-lg skin-lips-serif italic mb-10 text-white drop-shadow-[0_2px_15px_rgba(0,0,0,0.9)] leading-relaxed font-medium">
+          <div className="text-center p-12 max-w-2xl mx-4 backdrop-blur-[2px] bg-black/5 rounded-sm">
+            <h2 className="text-3xl md:text-6xl font-headline mb-6 uppercase tracking-tighter gold-gradient drop-shadow-2xl">
+              L'Éclat Éternel
+            </h2>
+            <p className="text-sm md:text-xl skin-lips-serif italic mb-10 text-foreground/90 leading-relaxed font-medium drop-shadow-md">
               "Comme un baiser de soleil sur la peau, SKIN & LiPS transforme votre rituel quotidien en un instant de pure magie."
             </p>
             <Link href="/about">
-              <Button variant="outline" className="border-primary/50 text-primary hover:bg-primary/10 font-headline text-[10px] px-10 h-12 tracking-widest transition-all hover:scale-105 drop-shadow-xl">NOTRE PHILOSOPHIE</Button>
+              <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-black font-headline text-[10px] px-12 h-14 tracking-widest transition-all duration-500 hover:scale-105">
+                NOTRE PHILOSOPHIE
+              </Button>
             </Link>
           </div>
         </div>
       </section>
 
       {/* Section Innovation - Résolution Cristalline */}
-      <section className="py-16 bg-[#0a0a0a]">
-        <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div className="relative aspect-square max-w-lg mx-auto w-full">
-            <div className="absolute inset-0 border border-primary/20 -translate-x-6 translate-y-6" />
+      <section className="py-24 bg-[#0a0a0a]">
+        <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+          <div className="relative aspect-square max-w-md mx-auto w-full">
+            <div className="absolute inset-0 border border-primary/20 -translate-x-4 translate-y-4" />
             <Image
               src="/img.png"
               alt="Innovation SKIN & LiPS"
               fill
               unoptimized
-              priority
               className="object-cover rounded-sm shadow-2xl"
-              sizes="(max-width: 1024px) 100vw, 512px"
+              sizes="(max-width: 1024px) 100vw, 448px"
             />
           </div>
-          <div className="space-y-6">
+          <div className="space-y-8">
             <span className="text-xs skin-lips-heading text-primary uppercase">L'Innovation</span>
             <h2 className="text-4xl md:text-6xl font-headline uppercase leading-tight">L'ART DU <br/><span className="gold-gradient">MAQUILLAGE-SOIN</span></h2>
-            <p className="text-foreground/60 leading-relaxed max-w-lg">
+            <p className="text-foreground/60 leading-relaxed max-w-lg text-lg">
               Chaque création est élaborée avec une précision d'orfèvre. Nous marions la puissance régénératrice de l'or 24 carats aux pigments les plus purs pour un résultat qui sublime autant qu'il soigne.
             </p>
-            <div className="grid grid-cols-2 gap-8 pt-4">
+            <div className="grid grid-cols-2 gap-10 pt-4">
               <div>
-                <h4 className="font-headline text-xs mb-2">PURETÉ</h4>
-                <p className="text-[10px] text-foreground/40 uppercase tracking-widest">Ingrédients 100% naturels</p>
+                <h4 className="font-headline text-xs mb-3 text-primary">PURETÉ</h4>
+                <p className="text-[10px] text-foreground/40 uppercase tracking-widest leading-loose">Ingrédients 100% naturels sélectionnés avec soin.</p>
               </div>
               <div>
-                <h4 className="font-headline text-xs mb-2">ÉCLAT</h4>
-                <p className="text-[10px] text-foreground/40 uppercase tracking-widest">Or 24 carats certifié</p>
+                <h4 className="font-headline text-xs mb-3 text-primary">ÉCLAT</h4>
+                <p className="text-[10px] text-foreground/40 uppercase tracking-widest leading-loose">Or 24 carats certifié pour une brillance éternelle.</p>
               </div>
             </div>
           </div>

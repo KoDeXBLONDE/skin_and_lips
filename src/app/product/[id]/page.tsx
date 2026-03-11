@@ -65,17 +65,13 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
           {/* Galerie avec design Dark Luxury */}
           <div className="space-y-6">
             <div className={cn(
-              "relative aspect-[3/4] w-full overflow-hidden rounded-sm group",
-              product.color
+              "relative aspect-[3/4] w-full overflow-hidden rounded-sm group bg-[#111111]"
             )}>
               <Image
                 src={generatedImage || product.image}
                 alt={product.name}
                 fill
-                className={cn(
-                  "object-cover transition-all duration-700",
-                  !generatedImage && "opacity-80 mix-blend-lighten"
-                )}
+                className="object-cover transition-all duration-700"
                 priority
               />
               {isGenerating && (
@@ -101,8 +97,8 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
 
             <div className="grid grid-cols-4 gap-4">
               {[0, 1, 2, 3].map((i) => (
-                <div key={i} className={cn("relative aspect-square overflow-hidden rounded-sm cursor-pointer border border-white/5 hover:border-primary transition-all", product.color)}>
-                  <Image src={product.image} alt={`${product.name} detail ${i}`} fill className="object-cover opacity-60 mix-blend-lighten hover:opacity-100 transition-opacity" />
+                <div key={i} className="relative aspect-square overflow-hidden rounded-sm cursor-pointer border border-white/5 hover:border-primary transition-all bg-[#111111]">
+                  <Image src={product.image} alt={`${product.name} detail ${i}`} fill className="object-cover opacity-60 hover:opacity-100 transition-opacity" />
                 </div>
               ))}
             </div>

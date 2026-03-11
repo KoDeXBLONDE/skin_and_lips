@@ -20,16 +20,16 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <div className="group relative animate-fade-in opacity-0">
-      {/* 3. Conteneur Image avec fond coloré et mode de fusion */}
+      {/* Conteneur Image avec fond subtil */}
       <Link href={`/product/${product.id}`} className={cn(
         "block overflow-hidden rounded-sm aspect-[3/4] relative group-hover:shadow-[0_0_40px_rgba(230,179,37,0.15)] transition-all duration-700",
-        product.color // Utilisation de la couleur du produit en fond
+        "bg-[#111111]" // Fond neutre pour ne pas altérer l'image
       )}>
         <Image
           src={product.image}
           alt={product.name}
           fill
-          className="object-cover opacity-80 mix-blend-lighten transition-transform duration-1000 group-hover:scale-110"
+          className="object-cover transition-transform duration-1000 group-hover:scale-110"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
         

@@ -101,6 +101,8 @@ export default function Home() {
           src="/a-levre.png"
           alt="Campagne SKIN & LiPS"
           fill
+          priority
+          quality={90}
           className="object-cover transition-transform duration-[1000ms] group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
@@ -118,7 +120,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Section Innovation - Espacement réduit et taille d'image ajustée */}
+      {/* Section Innovation - Espacement réduit */}
       <section className="py-16 bg-[#0a0a0a]">
         <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="relative aspect-square max-w-md mx-auto w-full">
@@ -127,8 +129,8 @@ export default function Home() {
               src="/transparent.png"
               alt="Innovation SKIN & LiPS"
               fill
+              quality={90}
               className="object-cover rounded-sm"
-              priority
             />
           </div>
           <div className="space-y-6">

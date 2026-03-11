@@ -161,7 +161,7 @@ export default function Home() {
               </div>
               <div className="relative aspect-[3/4] overflow-hidden rounded-sm border border-white/5 shadow-2xl">
                 <Image
-                  src="/img.png"
+                  src="/fl1.png"
                   alt="Innovation SKIN & LiPS 4"
                   fill
                   unoptimized

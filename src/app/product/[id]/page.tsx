@@ -7,24 +7,19 @@ import { products } from '@/app/lib/products';
 import { useCart } from '@/components/CartProvider';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ChevronLeft, Plus, Minus, ShoppingBag, ArrowRight, Sparkles, Loader2 } from 'lucide-react';
+import { ChevronLeft, Plus, Minus, ShoppingBag, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ProductCard } from '@/components/ProductCard';
-import { generateProductVisual } from '@/ai/flows/generate-visual-flow';
 import { cn } from '@/lib/utils';
-import { useToast } from '@/hooks/use-toast';
 
 export default function ProductDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const product = products.find(p => p.id === id);
   const { addToCart } = useCart();
-  const { toast } = useToast();
   const [quantity, setQuantity] = useState(1);
   const [isMounted, setIsMounted] = useState(false);
-  const [generatedImage, setGeneratedImage] = useState<string | null>(null);
-  const [isGenerating, setIsGenerating] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
@@ -36,29 +31,6 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
 
   const handleAddToCart = () => {
     addToCart(product);
-  };
-
-  const handleGenerateVisual = async () => {
-    setIsGenerating(true);
-    try {
-      const imageUrl = await generateProductVisual({
-        productName: product.name,
-        category: product.category === 'Lips' ? 'Soin des Lèvres' : product.category === 'Body' ? 'Soin du Corps' : 'Coffret Prestige'
-      });
-      setGeneratedImage(imageUrl);
-      toast({
-        title: "Visuel généré",
-        description: "Votre visuel d'exception a été créé par l'IA.",
-      });
-    } catch (error: any) {
-      toast({
-        variant: "destructive",
-        title: "Information de service",
-        description: error.message || "La génération d'image est temporairement indisponible.",
-      });
-    } finally {
-      setIsGenerating(false);
-    }
   };
 
   return (
@@ -77,34 +49,15 @@ export default function ProductDetail({ params }: { params: Promise<{ id: string
               "relative aspect-[3/4] w-full overflow-hidden rounded-sm group bg-[#111111] border border-white/5"
             )}>
               <Image
-                src={generatedImage || product.image}
+                src={product.image}
                 alt={product.name}
                 fill
                 className="object-cover transition-all duration-700"
                 priority
                 quality={100}
               />
-              {isGenerating && (
-                <div className="absolute inset-0 bg-black/60 backdrop-blur-sm flex flex-col items-center justify-center z-10">
-                  <Loader2 className="w-10 h-10 text-primary animate-spin mb-4" />
-                  <p className="text-[10px] skin-lips-heading text-primary animate-pulse">CRÉATION DU VISUEL D'EXCEPTION...</p>
-                </div>
-              )}
             </div>
             
-            <div className="flex justify-center">
-              <Button 
-                variant="outline" 
-                size="sm"
-                onClick={handleGenerateVisual}
-                disabled={isGenerating}
-                className="border-primary/30 text-primary hover:bg-primary/10 text-[9px] skin-lips-heading h-10 px-6 gold-glow"
-              >
-                <Sparkles className="w-3 h-3 mr-2" /> 
-                {generatedImage ? "RE-GÉNÉRER LE VISUEL IA" : "GÉNÉRER UN VISUEL D'EXCEPTION"}
-              </Button>
-            </div>
-
             <div className="grid grid-cols-4 gap-4">
               {[0, 1, 2, 3].map((i) => (
                 <div key={i} className="relative aspect-square overflow-hidden rounded-sm cursor-pointer border border-white/5 hover:border-primary transition-all bg-[#111111]">

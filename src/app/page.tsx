@@ -118,7 +118,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Section Innovation - Espacement réduit */}
+      {/* Section Innovation - Espacement réduit et taille d'image ajustée */}
       <section className="py-16 bg-[#0a0a0a]">
         <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="relative aspect-square max-w-md mx-auto w-full">

@@ -1,42 +1,22 @@
-# Guide de Déploiement SKIN & LiPS
+# Guide de Déploiement SKIN & LiPS (Mis à jour)
 
-Ce guide contient les étapes pour envoyer votre code sur GitHub et le déployer sur Vercel.
+Votre dépôt est déjà configuré (`remote origin already exists`). Voici les étapes finales :
 
-## 1. Nettoyer et Reprendre (Si besoin)
+## 1. Envoyer sur GitHub
 
-Si votre terminal est encombré ou si vous avez eu une erreur, tapez :
+Tapez cette commande dans votre terminal :
 ```bash
-clear
-```
-
-## 2. Envoyer sur GitHub
-
-Si vous voyez le message "nothing to commit", cela signifie que vos fichiers sont déjà enregistrés localement. Passez directement à l'étape "Connecter" ou "Envoyer".
-
-```bash
-# Initialiser Git (si ce n'est pas déjà fait)
-git init
-
-# Ajouter les fichiers
-git add .
-
-# Sauvegarder (Si rien à sauvegarder, passez à la suite)
-git commit -m "Déploiement SKIN & LiPS"
-
-# Créer la branche principale
-git branch -M main
-
-# Connecter à votre dépôt
-# Option A (SSH) :
-git remote add origin git@github.com:KoDeXBLONDE/skin_and_lips.git
-# Option B (Si l'option A échoue, utilisez HTTPS) :
-# git remote set-url origin https://github.com/KoDeXBLONDE/skin_and_lips.git
-
-# Envoyer
 git push -u origin main
 ```
 
-## 3. Déployer sur Vercel
+**Si vous avez une erreur "Permission denied" (SSH) :**
+Exécutez ces deux commandes pour passer par l'authentification standard :
+```bash
+git remote set-url origin https://github.com/KoDeXBLONDE/skin_and_lips.git
+git push -u origin main
+```
+
+## 2. Déployer sur Vercel
 
 1. Rendez-vous sur [Vercel.com](https://vercel.com).
 2. Cliquez sur **Add New** > **Project**.
@@ -50,4 +30,4 @@ git push -u origin main
    - `NEXT_PUBLIC_FIREBASE_APP_ID`
 5. Cliquez sur **Deploy**.
 
-Votre boutique sera en ligne en quelques minutes !
+Votre boutique de luxe sera en ligne en quelques minutes !

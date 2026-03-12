@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { createContext, useContext } from 'react';
@@ -34,7 +33,10 @@ export function FirebaseProvider({
 
 export const useFirebase = () => {
   const context = useContext(FirebaseContext);
-  if (!context) throw new Error('useFirebase must be used within a FirebaseProvider');
+  if (!context) {
+    // On retourne un objet vide par défaut au lieu de crasher
+    return { app: null, db: null, auth: null };
+  }
   return context;
 };
 

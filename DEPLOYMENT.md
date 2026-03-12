@@ -11,7 +11,7 @@ clear
 
 ## 2. Envoyer sur GitHub
 
-Ouvrez le terminal en bas de l'éditeur et tapez ces commandes :
+Si vous voyez le message "nothing to commit", cela signifie que vos fichiers sont déjà enregistrés localement. Passez directement à l'étape "Connecter" ou "Envoyer".
 
 ```bash
 # Initialiser Git (si ce n'est pas déjà fait)
@@ -20,14 +20,17 @@ git init
 # Ajouter les fichiers
 git add .
 
-# Sauvegarder
-git commit -m "Déploiement initial SKIN & LiPS"
+# Sauvegarder (Si rien à sauvegarder, passez à la suite)
+git commit -m "Déploiement SKIN & LiPS"
 
 # Créer la branche principale
 git branch -M main
 
-# Connecter à votre dépôt (Vérifiez bien cette URL sur votre GitHub)
+# Connecter à votre dépôt
+# Option A (SSH) :
 git remote add origin git@github.com:KoDeXBLONDE/skin_and_lips.git
+# Option B (Si l'option A échoue, utilisez HTTPS) :
+# git remote set-url origin https://github.com/KoDeXBLONDE/skin_and_lips.git
 
 # Envoyer
 git push -u origin main

@@ -1,6 +1,6 @@
 /**
  * Configuration Firebase pour SKIN & LiPS.
- * Les valeurs sont chargées depuis les variables d'environnement pour plus de sécurité.
+ * Les valeurs sont chargées depuis les variables d'environnement pour Vercel.
  */
 export const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,

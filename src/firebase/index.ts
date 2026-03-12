@@ -1,23 +1,20 @@
 'use client';
 
-import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
-import { getFirestore, Firestore } from 'firebase/firestore';
-import { getAuth, Auth } from 'firebase/auth';
+import { initializeApp, getApps, getApp } from 'firebase/app';
+import { getFirestore } from 'firebase/firestore';
+import { getAuth } from 'firebase/auth';
 import { firebaseConfig } from './config';
 
 /**
- * Initialise Firebase de manière sécurisée.
- * Vérifie si la configuration est valide avant de tenter l'initialisation.
+ * Initialise Firebase de manière sécurisée pour éviter les erreurs de build.
  */
 export function initializeFirebase() {
-  const isConfigValid = 
-    !!firebaseConfig.apiKey && 
-    firebaseConfig.apiKey !== 'votre_cle_api' && 
-    firebaseConfig.apiKey.length > 10;
+  // Vérification basique de la présence de la clé API
+  const isConfigValid = typeof firebaseConfig.apiKey === 'string' && firebaseConfig.apiKey.length > 10;
   
   if (!isConfigValid) {
     if (typeof window !== 'undefined') {
-      console.warn("Firebase n'est pas encore configuré. L'application fonctionne en mode limité.");
+      console.warn("Firebase n'est pas configuré. Vérifiez vos variables d'environnement.");
     }
     return { app: null, db: null, auth: null };
   }

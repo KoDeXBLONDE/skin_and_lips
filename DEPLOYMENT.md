@@ -2,15 +2,22 @@
 
 Ce guide contient les étapes pour envoyer votre code sur GitHub et le déployer sur Vercel.
 
-## 1. Envoyer sur GitHub
+## 1. Nettoyer et Reprendre (Si besoin)
+
+Si votre terminal est encombré ou si vous avez eu une erreur, tapez :
+```bash
+clear
+```
+
+## 2. Envoyer sur GitHub
 
 Ouvrez le terminal en bas de l'éditeur et tapez ces commandes :
 
 ```bash
-# Initialiser Git
+# Initialiser Git (si ce n'est pas déjà fait)
 git init
 
-# Ajouter les fichiers (votre .env est protégé par .gitignore)
+# Ajouter les fichiers
 git add .
 
 # Sauvegarder
@@ -19,14 +26,14 @@ git commit -m "Déploiement initial SKIN & LiPS"
 # Créer la branche principale
 git branch -M main
 
-# Connecter à votre dépôt (URL que vous avez fournie)
+# Connecter à votre dépôt (Vérifiez bien cette URL sur votre GitHub)
 git remote add origin git@github.com:KoDeXBLONDE/skin_and_lips.git
 
 # Envoyer
 git push -u origin main
 ```
 
-## 2. Déployer sur Vercel
+## 3. Déployer sur Vercel
 
 1. Rendez-vous sur [Vercel.com](https://vercel.com).
 2. Cliquez sur **Add New** > **Project**.

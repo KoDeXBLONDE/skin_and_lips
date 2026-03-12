@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { createContext, useContext } from 'react';
@@ -6,9 +7,9 @@ import { Firestore } from 'firebase/firestore';
 import { Auth } from 'firebase/auth';
 
 interface FirebaseContextType {
-  app: FirebaseApp;
-  db: Firestore;
-  auth: Auth;
+  app: FirebaseApp | null;
+  db: Firestore | null;
+  auth: Auth | null;
 }
 
 const FirebaseContext = createContext<FirebaseContextType | null>(null);
@@ -20,9 +21,9 @@ export function FirebaseProvider({
   auth 
 }: { 
   children: React.ReactNode; 
-  app: FirebaseApp; 
-  db: Firestore; 
-  auth: Auth;
+  app: FirebaseApp | null; 
+  db: Firestore | null; 
+  auth: Auth | null;
 }) {
   return (
     <FirebaseContext.Provider value={{ app, db, auth }}>
